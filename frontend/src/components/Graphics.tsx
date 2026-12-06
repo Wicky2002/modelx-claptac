@@ -55,7 +55,9 @@ export function useSituation(ms = 4000) {
   // A drill that is playing owns the picture; once it ends, the live gauge (if any) is the river again.
   const drill = replay.data && ["running", "paused"].includes(replay.data.state) && replay.data.scenario;
   const lg = live.data?.gauge;
-  const sensor = (sensors.data ?? []).find((s) => s.node_id.startsWith("lk-irrigation/") && s.sensor_type === "water_level");
+  // Live mode's gauge is lk-irrigation/<station>-live; a replay's is lk-irrigation/<station>.
+  const gauges = (sensors.data ?? []).filter((s) => s.node_id.startsWith("lk-irrigation/") && s.sensor_type === "water_level");
+  const sensor = drill ? gauges.find((s) => !s.node_id.endsWith("-live")) : gauges.find((s) => s.node_id.endsWith("-live")) ?? gauges[0];
   const st = live.data?.station;
   const thresholds = st ? { alert_m: st.alert_m, minor_flood_m: st.minor_flood_m, major_flood_m: st.major_flood_m } : RATNAPURA;
   const river = !drill && lg?.level_m != null
@@ -300,7 +302,7 @@ export function Freshness({ s }: { s: Situation }) {
   for (const x of s.sensors) {
     if (!x.observed_at) continue;
     const hourly = x.node_id.startsWith("lk-irrigation/") || x.node_id.startsWith("open-meteo/");
-    const src = SOURCE[x.node_id.split("/")[0]] ?? friendly(x.node_id);
+    const src = (SOURCE[x.node_id.split("/")[0]] ?? friendly(x.node_id)) + (x.node_id.endsWith("-live") ? " (live)" : x.node_id.startsWith("lk-irrigation/") ? " (replay)" : "");
     rows.push({ name: `${src}, ${x.sensor_type.replace(/_/g, " ")}`, at: x.observed_at * 1000, staleMin: hourly ? 120 : 5 });
   }
   const rep = s.reports[0];
