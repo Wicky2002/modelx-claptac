@@ -60,7 +60,8 @@ class Sentinel(Agent):
             {
                 **dict(row),
                 "online": now - row["last_seen"] < offline_after_seconds,
-                "reading_stale": now - row["observed_at"] > self.config.freshness_seconds,
+                "reading_stale": now - row["observed_at"]
+                > self.config.freshness_for("sensor:" + row["node_id"]),
             }
             for row in self.db.connection.execute(
                 "SELECT * FROM sensor_status ORDER BY node_id,sensor_type"
@@ -90,7 +91,10 @@ class Sentinel(Agent):
         )
         if not report_supports(prediction, hazard):
             return confidence, evidence_ids
-        return min(0.99, confidence + 0.1), [*evidence_ids, f"prediction:{prediction.prediction_id}"]
+        return min(0.99, confidence + 0.1), [
+            *evidence_ids,
+            f"prediction:{prediction.prediction_id}",
+        ]
 
     async def handle(self, event):
         cfg, now = self.config, self.clock()
@@ -166,7 +170,8 @@ class Sentinel(Agent):
         if not area:
             return reject("unmapped_location")
         age = (now - observed).total_seconds()
-        if age > cfg.freshness_seconds or age < -cfg.future_tolerance_seconds:
+        fresh_for = cfg.freshness_for(source)
+        if age > fresh_for or age < -cfg.future_tolerance_seconds:
             return reject("stale_or_future")
         stamp = observed.timestamp()
         identity = sha256(json.dumps([source, area, attribute, stamp, value]).encode()).hexdigest()
@@ -188,7 +193,7 @@ class Sentinel(Agent):
                 area,
                 attribute,
                 source,
-                max(window_start, now.timestamp() - cfg.freshness_seconds),
+                max(window_start, now.timestamp() - fresh_for),
                 now.timestamp() + cfg.future_tolerance_seconds,
             ),
         )
@@ -250,7 +255,7 @@ class Sentinel(Agent):
                 confidence=reported_confidence,
                 provenance=reported_evidence,
                 updated_at=observed,
-                ttl_seconds=cfg.freshness_seconds,
+                ttl_seconds=fresh_for,
             )
         )
         outputs = [

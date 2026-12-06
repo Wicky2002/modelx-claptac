@@ -20,9 +20,11 @@ from atlas.benchmark.api import router as benchmark_router
 from atlas.dashboard.dev.playground import LiveReplay
 from atlas.ingest.feeds import FeedReport
 from atlas.ingest.feeds import to_event as report_event
+from atlas.ingest.live import LiveFeed
 from atlas.ingest.lora import LinkStatus
 from atlas.ingest.sensors import SensorReading, to_event
 from atlas.intelligence.api import router as intelligence_router
+from atlas.learning.river_forecast import load_river_forecaster
 from atlas.manager import audit
 from atlas.manager.api import router as manager_router
 from atlas.manager.evaluation.runner import EvalStore, MonitorWorker
@@ -41,6 +43,7 @@ def create_app(settings=None):
         system = app.state.system = attach_all(runtime, site=os.getenv("ATLAS_SITE", "ratnapura"))
         control = app.state.control = system.control
         app.state.replay = LiveReplay(runtime)
+        app.state.live = LiveFeed(runtime, forecaster=load_river_forecaster())
         app.state.benchmark = BenchmarkService()
         app.state.registry = Registry(system, site=os.getenv("ATLAS_SITE", "ratnapura"))
         app.state.eval_store = EvalStore(runtime.db)
@@ -61,6 +64,7 @@ def create_app(settings=None):
             await system.intelligence.stop_worker()
             await monitors.stop()
             app.state.replay.stop()
+            app.state.live.stop()
             await control.stop_worker()
             await runtime.close()
 

@@ -13,16 +13,26 @@ python -m atlas.benchmark run --seeds 42,43,44 --stand-in-models
 python -m atlas.benchmark run --seeds 42,43,44 --stand-in-models --tasks data/benchmarks/model-tasks
 ```
 
+## River forecast, Ratnapura
+
+Scored once on 11 Oct to 6 Dec 2026 (1,300+ forecasts per horizon). MAE against persistence: 1 h 0.048
+vs 0.099 m, 3 h 0.152 vs 0.266 m, 6 h 0.330 vs 0.479 m, 12 h 0.607 vs 0.736 m. The 80% range held the
+truth about 67% of the time. Full tables, alert-crossing counts and limits: `docs/river-forecast.md`.
+
+```
+python -m training.rivers.forecast --out data/models/river_forecast.json.gz --report data/model-review/river-forecast-test.json
+```
+
 ## Ditwah replay, Ratnapura (Kalu Ganga), November 2025
 
-Dataset: `data/scenarios/ratnapura_ditwah_2025.json`, 53 gauge readings and 122 ERA5 readings.
+Dataset: `data/scenarios/ratnapura_ditwah_2025.json`, 52 gauge readings and 122 ERA5 readings, 00:00 UTC on 27 Nov to 12:00 UTC on 29 Nov.
 Deterministic, so no seed applies.
 
 | Run | Inputs | First flood trigger (UTC) | Reason | Lead before 9.5 m crossing |
 |---|---|---|---|---|
-| **Strict: gauge only, real speed** | 53 | 27 Nov 08:35 | water level | **21.96 h** |
-| Reanalysis-assisted: gauge + ERA5, real speed | 175 | 27 Nov 08:35 | water level | 21.96 h |
-| Demo at 240x (not a result) | 175 | 27 Nov 03:58 | rainfall | 26.57 h |
+| **Strict: gauge only, real speed** | 52 | 27 Nov 08:35 | water level | **21.96 h** |
+| Reanalysis-assisted: gauge + ERA5, real speed | 174 | 27 Nov 08:35 | water level | 21.96 h |
+| Demo at 240x (not a result) | 174 | 27 Nov 04:00 | rainfall | 26.55 h |
 | Rules + trained models | not run in the replay | | | Would equal strict, see below |
 
 The gauge crossed 9.5 m at 06:32:58 UTC on 28 November.
@@ -70,9 +80,11 @@ Sources: [gauge table, 30 Nov 2025](https://mfa.gov.lk/en/wp-content/uploads/202
 
 - The gauge has a 7.2 h gap in the window, from 16:33 UTC on 28 Nov, after the peak. The true
   peak could only be higher if it fell in a gap between readings.
-- The scenario's `real_start` says 00:00 UTC on 27 Nov, but its first reading is 18:42 UTC on 26 Nov
-  (00:12 local on 27 Nov). The upstream file names are in local time. Times here use the readings'
-  own timestamps. The label in `atlas/datasets/scenarios.py` is unchanged.
+- The upstream gauge files are named in Sri Lanka time (UTC+5:30). Until 6 Dec 2026 the adapter read
+  those names as UTC, so the gauge part of this scenario started 5.5 h early (18:42 UTC on 26 Nov) while
+  its rain was correctly timed. The adapter is fixed and the scenario was rebuilt: gauge and rain now
+  cover the same 27 to 29 Nov UTC window. The strict and assisted lead times did not change (both depend
+  only on the gauge's own timestamps); the 240x demo row moved by 2 minutes.
 
 ## Benchmark
 

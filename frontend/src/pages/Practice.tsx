@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api, ApiError, usePoll, type ScenarioInfo } from "../api";
+import { LiveRiver } from "../components/LiveRiver";
 
 const HAZARD: Record<string, string> = { flood: "🌊 Flood", landslide: "⛰ Landslide", earthquake: "〽 Earthquake" };
 
@@ -39,6 +40,8 @@ export function PracticePage() {
       )}
       {status.data?.state === "finished" && <div className="banner ok">Drill finished. Check <a href="#/decisions">Decisions</a> for anything waiting, and <a href="#/alerts">Alerts</a> for what went out.</div>}
 
+      <LiveRiver />
+      <h2 style={{ marginTop: 18 }}>Replay a past disaster</h2>
       <div className="row" style={{ margin: "12px 0" }}>
         <label className="f">Replay speed
           <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
@@ -63,7 +66,7 @@ export function PracticePage() {
 
       <div className="card" style={{ marginTop: 16 }}>
         <h2>Test the safety rules</h2>
-        <p>Tries {red?.attacks ?? 16} ways to trick ATLAS into doing something it must not: an agent acting outside its job, skipping approval, acting on stale information, sending the same order twice. Each should be refused.</p>
+        <p>Tries {red?.attacks ?? 21} ways to trick ATLAS into doing something it must not: an agent acting outside its job, skipping approval, acting on stale information, sending the same order twice. Each should be refused.</p>
         <button className="btn" disabled={busy !== null} onClick={() => run("red", async () => setRed(await api<Red>("/play/redteam", { method: "POST" })))}>{busy === "red" ? "Testing…" : "Run the safety test"}</button>
         {red && (
           <>

@@ -5,108 +5,6 @@
    "at_seconds": 0,
    "payload": {
     "kind": "sensor",
-    "node_id": "lk-irrigation/rathnapura",
-    "sensor_id": "water-level",
-    "measurement_id": "lkirr-rathnapura-1764182551",
-    "type": "water_level",
-    "value": 13.9,
-    "unit": "cm",
-    "location": {
-     "lat": 6.6828,
-     "lon": 80.3992,
-     "area_id": "ratnapura-demo-river"
-    }
-   }
-  },
-  {
-   "at_seconds": 13,
-   "payload": {
-    "kind": "sensor",
-    "node_id": "lk-irrigation/rathnapura",
-    "sensor_id": "water-level",
-    "measurement_id": "lkirr-rathnapura-1764185853",
-    "type": "water_level",
-    "value": 14.15,
-    "unit": "cm",
-    "location": {
-     "lat": 6.6828,
-     "lon": 80.3992,
-     "area_id": "ratnapura-demo-river"
-    }
-   }
-  },
-  {
-   "at_seconds": 28,
-   "payload": {
-    "kind": "sensor",
-    "node_id": "lk-irrigation/rathnapura",
-    "sensor_id": "water-level",
-    "measurement_id": "lkirr-rathnapura-1764189507",
-    "type": "water_level",
-    "value": 14.55,
-    "unit": "cm",
-    "location": {
-     "lat": 6.6828,
-     "lon": 80.3992,
-     "area_id": "ratnapura-demo-river"
-    }
-   }
-  },
-  {
-   "at_seconds": 44,
-   "payload": {
-    "kind": "sensor",
-    "node_id": "lk-irrigation/rathnapura",
-    "sensor_id": "water-level",
-    "measurement_id": "lkirr-rathnapura-1764193145",
-    "type": "water_level",
-    "value": 14.9,
-    "unit": "cm",
-    "location": {
-     "lat": 6.6828,
-     "lon": 80.3992,
-     "area_id": "ratnapura-demo-river"
-    }
-   }
-  },
-  {
-   "at_seconds": 59,
-   "payload": {
-    "kind": "sensor",
-    "node_id": "lk-irrigation/rathnapura",
-    "sensor_id": "water-level",
-    "measurement_id": "lkirr-rathnapura-1764196847",
-    "type": "water_level",
-    "value": 15.4,
-    "unit": "cm",
-    "location": {
-     "lat": 6.6828,
-     "lon": 80.3992,
-     "area_id": "ratnapura-demo-river"
-    }
-   }
-  },
-  {
-   "at_seconds": 74,
-   "payload": {
-    "kind": "sensor",
-    "node_id": "lk-irrigation/rathnapura",
-    "sensor_id": "water-level",
-    "measurement_id": "lkirr-rathnapura-1764200457",
-    "type": "water_level",
-    "value": 16.25,
-    "unit": "cm",
-    "location": {
-     "lat": 6.6828,
-     "lon": 80.3992,
-     "area_id": "ratnapura-demo-river"
-    }
-   }
-  },
-  {
-   "at_seconds": 79,
-   "payload": {
-    "kind": "sensor",
     "node_id": "open-meteo/era5",
     "sensor_id": "rain",
     "measurement_id": "om-rain-ratnapura-demo-river-1764201600",
@@ -121,7 +19,7 @@
    }
   },
   {
-   "at_seconds": 79,
+   "at_seconds": 0,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -138,7 +36,7 @@
    }
   },
   {
-   "at_seconds": 87,
+   "at_seconds": 8,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -155,7 +53,7 @@
    }
   },
   {
-   "at_seconds": 94,
+   "at_seconds": 15,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -172,7 +70,7 @@
    }
   },
   {
-   "at_seconds": 94,
+   "at_seconds": 15,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -189,7 +87,7 @@
    }
   },
   {
-   "at_seconds": 103,
+   "at_seconds": 24,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -206,7 +104,7 @@
    }
   },
   {
-   "at_seconds": 109,
+   "at_seconds": 30,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -223,7 +121,7 @@
    }
   },
   {
-   "at_seconds": 109,
+   "at_seconds": 30,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -240,7 +138,7 @@
    }
   },
   {
-   "at_seconds": 117,
+   "at_seconds": 38,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -257,7 +155,7 @@
    }
   },
   {
-   "at_seconds": 124,
+   "at_seconds": 45,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -274,7 +172,7 @@
    }
   },
   {
-   "at_seconds": 124,
+   "at_seconds": 45,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -291,7 +189,7 @@
    }
   },
   {
-   "at_seconds": 133,
+   "at_seconds": 53,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -308,7 +206,7 @@
    }
   },
   {
-   "at_seconds": 133,
+   "at_seconds": 54,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -325,7 +223,7 @@
    }
   },
   {
-   "at_seconds": 139,
+   "at_seconds": 60,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -342,7 +240,7 @@
    }
   },
   {
-   "at_seconds": 139,
+   "at_seconds": 60,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -359,7 +257,7 @@
    }
   },
   {
-   "at_seconds": 147,
+   "at_seconds": 68,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -376,7 +274,7 @@
    }
   },
   {
-   "at_seconds": 154,
+   "at_seconds": 75,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -393,7 +291,7 @@
    }
   },
   {
-   "at_seconds": 154,
+   "at_seconds": 75,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -410,7 +308,7 @@
    }
   },
   {
-   "at_seconds": 162,
+   "at_seconds": 83,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -427,7 +325,7 @@
    }
   },
   {
-   "at_seconds": 169,
+   "at_seconds": 90,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -444,7 +342,7 @@
    }
   },
   {
-   "at_seconds": 169,
+   "at_seconds": 90,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -461,7 +359,7 @@
    }
   },
   {
-   "at_seconds": 178,
+   "at_seconds": 98,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -478,7 +376,7 @@
    }
   },
   {
-   "at_seconds": 184,
+   "at_seconds": 105,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -495,7 +393,7 @@
    }
   },
   {
-   "at_seconds": 184,
+   "at_seconds": 105,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -512,7 +410,7 @@
    }
   },
   {
-   "at_seconds": 192,
+   "at_seconds": 113,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -529,7 +427,7 @@
    }
   },
   {
-   "at_seconds": 199,
+   "at_seconds": 120,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -546,7 +444,7 @@
    }
   },
   {
-   "at_seconds": 199,
+   "at_seconds": 120,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -563,7 +461,7 @@
    }
   },
   {
-   "at_seconds": 208,
+   "at_seconds": 128,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -580,7 +478,7 @@
    }
   },
   {
-   "at_seconds": 214,
+   "at_seconds": 135,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -597,7 +495,7 @@
    }
   },
   {
-   "at_seconds": 214,
+   "at_seconds": 135,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -614,7 +512,7 @@
    }
   },
   {
-   "at_seconds": 222,
+   "at_seconds": 143,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -631,7 +529,7 @@
    }
   },
   {
-   "at_seconds": 229,
+   "at_seconds": 150,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -648,7 +546,7 @@
    }
   },
   {
-   "at_seconds": 229,
+   "at_seconds": 150,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -665,7 +563,7 @@
    }
   },
   {
-   "at_seconds": 238,
+   "at_seconds": 158,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -682,7 +580,7 @@
    }
   },
   {
-   "at_seconds": 244,
+   "at_seconds": 165,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -699,7 +597,7 @@
    }
   },
   {
-   "at_seconds": 244,
+   "at_seconds": 165,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -716,7 +614,7 @@
    }
   },
   {
-   "at_seconds": 252,
+   "at_seconds": 173,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -733,7 +631,7 @@
    }
   },
   {
-   "at_seconds": 259,
+   "at_seconds": 180,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -750,7 +648,7 @@
    }
   },
   {
-   "at_seconds": 259,
+   "at_seconds": 180,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -767,7 +665,7 @@
    }
   },
   {
-   "at_seconds": 267,
+   "at_seconds": 188,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -784,7 +682,7 @@
    }
   },
   {
-   "at_seconds": 274,
+   "at_seconds": 195,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -801,7 +699,7 @@
    }
   },
   {
-   "at_seconds": 274,
+   "at_seconds": 195,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -818,7 +716,7 @@
    }
   },
   {
-   "at_seconds": 282,
+   "at_seconds": 203,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -835,7 +733,7 @@
    }
   },
   {
-   "at_seconds": 289,
+   "at_seconds": 210,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -852,7 +750,7 @@
    }
   },
   {
-   "at_seconds": 289,
+   "at_seconds": 210,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -869,7 +767,7 @@
    }
   },
   {
-   "at_seconds": 298,
+   "at_seconds": 218,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -886,7 +784,7 @@
    }
   },
   {
-   "at_seconds": 304,
+   "at_seconds": 225,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -903,7 +801,7 @@
    }
   },
   {
-   "at_seconds": 304,
+   "at_seconds": 225,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -920,7 +818,7 @@
    }
   },
   {
-   "at_seconds": 312,
+   "at_seconds": 233,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -937,7 +835,7 @@
    }
   },
   {
-   "at_seconds": 319,
+   "at_seconds": 240,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -954,7 +852,7 @@
    }
   },
   {
-   "at_seconds": 319,
+   "at_seconds": 240,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -971,7 +869,7 @@
    }
   },
   {
-   "at_seconds": 328,
+   "at_seconds": 248,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -988,7 +886,7 @@
    }
   },
   {
-   "at_seconds": 334,
+   "at_seconds": 255,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1005,7 +903,7 @@
    }
   },
   {
-   "at_seconds": 334,
+   "at_seconds": 255,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1022,7 +920,7 @@
    }
   },
   {
-   "at_seconds": 344,
+   "at_seconds": 264,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1039,7 +937,7 @@
    }
   },
   {
-   "at_seconds": 349,
+   "at_seconds": 270,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1056,7 +954,7 @@
    }
   },
   {
-   "at_seconds": 349,
+   "at_seconds": 270,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1073,7 +971,7 @@
    }
   },
   {
-   "at_seconds": 358,
+   "at_seconds": 278,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1090,7 +988,7 @@
    }
   },
   {
-   "at_seconds": 364,
+   "at_seconds": 285,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1107,7 +1005,7 @@
    }
   },
   {
-   "at_seconds": 364,
+   "at_seconds": 285,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1124,7 +1022,7 @@
    }
   },
   {
-   "at_seconds": 373,
+   "at_seconds": 293,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1141,7 +1039,7 @@
    }
   },
   {
-   "at_seconds": 379,
+   "at_seconds": 300,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1158,7 +1056,7 @@
    }
   },
   {
-   "at_seconds": 379,
+   "at_seconds": 300,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1175,7 +1073,7 @@
    }
   },
   {
-   "at_seconds": 388,
+   "at_seconds": 309,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1192,7 +1090,7 @@
    }
   },
   {
-   "at_seconds": 394,
+   "at_seconds": 315,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1209,7 +1107,7 @@
    }
   },
   {
-   "at_seconds": 394,
+   "at_seconds": 315,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1226,7 +1124,7 @@
    }
   },
   {
-   "at_seconds": 403,
+   "at_seconds": 323,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1243,7 +1141,7 @@
    }
   },
   {
-   "at_seconds": 409,
+   "at_seconds": 330,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1260,7 +1158,7 @@
    }
   },
   {
-   "at_seconds": 409,
+   "at_seconds": 330,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1277,7 +1175,7 @@
    }
   },
   {
-   "at_seconds": 418,
+   "at_seconds": 338,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1294,7 +1192,7 @@
    }
   },
   {
-   "at_seconds": 424,
+   "at_seconds": 345,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1311,7 +1209,7 @@
    }
   },
   {
-   "at_seconds": 424,
+   "at_seconds": 345,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1328,7 +1226,7 @@
    }
   },
   {
-   "at_seconds": 433,
+   "at_seconds": 354,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1345,7 +1243,7 @@
    }
   },
   {
-   "at_seconds": 439,
+   "at_seconds": 360,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1362,7 +1260,7 @@
    }
   },
   {
-   "at_seconds": 439,
+   "at_seconds": 360,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1379,7 +1277,7 @@
    }
   },
   {
-   "at_seconds": 448,
+   "at_seconds": 368,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1396,7 +1294,7 @@
    }
   },
   {
-   "at_seconds": 454,
+   "at_seconds": 375,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1413,7 +1311,7 @@
    }
   },
   {
-   "at_seconds": 454,
+   "at_seconds": 375,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1430,7 +1328,7 @@
    }
   },
   {
-   "at_seconds": 463,
+   "at_seconds": 384,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1447,7 +1345,7 @@
    }
   },
   {
-   "at_seconds": 469,
+   "at_seconds": 390,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1464,7 +1362,7 @@
    }
   },
   {
-   "at_seconds": 469,
+   "at_seconds": 390,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1481,7 +1379,7 @@
    }
   },
   {
-   "at_seconds": 484,
+   "at_seconds": 405,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1498,7 +1396,7 @@
    }
   },
   {
-   "at_seconds": 484,
+   "at_seconds": 405,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1515,7 +1413,7 @@
    }
   },
   {
-   "at_seconds": 495,
+   "at_seconds": 416,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1532,7 +1430,7 @@
    }
   },
   {
-   "at_seconds": 499,
+   "at_seconds": 420,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1549,7 +1447,7 @@
    }
   },
   {
-   "at_seconds": 499,
+   "at_seconds": 420,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1566,7 +1464,7 @@
    }
   },
   {
-   "at_seconds": 507,
+   "at_seconds": 428,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1583,7 +1481,7 @@
    }
   },
   {
-   "at_seconds": 514,
+   "at_seconds": 435,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1600,7 +1498,7 @@
    }
   },
   {
-   "at_seconds": 514,
+   "at_seconds": 435,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1617,7 +1515,7 @@
    }
   },
   {
-   "at_seconds": 523,
+   "at_seconds": 443,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1634,7 +1532,7 @@
    }
   },
   {
-   "at_seconds": 529,
+   "at_seconds": 450,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1651,7 +1549,7 @@
    }
   },
   {
-   "at_seconds": 529,
+   "at_seconds": 450,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1668,7 +1566,7 @@
    }
   },
   {
-   "at_seconds": 537,
+   "at_seconds": 458,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1685,7 +1583,7 @@
    }
   },
   {
-   "at_seconds": 544,
+   "at_seconds": 465,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1702,7 +1600,7 @@
    }
   },
   {
-   "at_seconds": 544,
+   "at_seconds": 465,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1719,7 +1617,7 @@
    }
   },
   {
-   "at_seconds": 553,
+   "at_seconds": 474,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1736,7 +1634,7 @@
    }
   },
   {
-   "at_seconds": 559,
+   "at_seconds": 480,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1753,7 +1651,7 @@
    }
   },
   {
-   "at_seconds": 559,
+   "at_seconds": 480,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1770,7 +1668,7 @@
    }
   },
   {
-   "at_seconds": 569,
+   "at_seconds": 490,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1787,7 +1685,7 @@
    }
   },
   {
-   "at_seconds": 574,
+   "at_seconds": 495,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1804,7 +1702,7 @@
    }
   },
   {
-   "at_seconds": 574,
+   "at_seconds": 495,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1821,7 +1719,7 @@
    }
   },
   {
-   "at_seconds": 582,
+   "at_seconds": 503,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1838,7 +1736,7 @@
    }
   },
   {
-   "at_seconds": 589,
+   "at_seconds": 510,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1855,7 +1753,7 @@
    }
   },
   {
-   "at_seconds": 589,
+   "at_seconds": 510,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1872,7 +1770,7 @@
    }
   },
   {
-   "at_seconds": 599,
+   "at_seconds": 520,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1889,7 +1787,7 @@
    }
   },
   {
-   "at_seconds": 604,
+   "at_seconds": 525,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1906,7 +1804,7 @@
    }
   },
   {
-   "at_seconds": 604,
+   "at_seconds": 525,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1923,7 +1821,7 @@
    }
   },
   {
-   "at_seconds": 613,
+   "at_seconds": 533,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1940,7 +1838,7 @@
    }
   },
   {
-   "at_seconds": 619,
+   "at_seconds": 540,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1957,7 +1855,7 @@
    }
   },
   {
-   "at_seconds": 619,
+   "at_seconds": 540,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -1974,7 +1872,7 @@
    }
   },
   {
-   "at_seconds": 627,
+   "at_seconds": 548,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -1991,7 +1889,7 @@
    }
   },
   {
-   "at_seconds": 634,
+   "at_seconds": 555,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2008,7 +1906,7 @@
    }
   },
   {
-   "at_seconds": 634,
+   "at_seconds": 555,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2025,7 +1923,7 @@
    }
   },
   {
-   "at_seconds": 642,
+   "at_seconds": 563,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -2042,7 +1940,7 @@
    }
   },
   {
-   "at_seconds": 649,
+   "at_seconds": 570,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2059,7 +1957,7 @@
    }
   },
   {
-   "at_seconds": 649,
+   "at_seconds": 570,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2076,7 +1974,7 @@
    }
   },
   {
-   "at_seconds": 657,
+   "at_seconds": 578,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -2093,7 +1991,7 @@
    }
   },
   {
-   "at_seconds": 664,
+   "at_seconds": 585,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2110,7 +2008,7 @@
    }
   },
   {
-   "at_seconds": 664,
+   "at_seconds": 585,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2127,7 +2025,7 @@
    }
   },
   {
-   "at_seconds": 672,
+   "at_seconds": 593,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -2144,7 +2042,7 @@
    }
   },
   {
-   "at_seconds": 679,
+   "at_seconds": 600,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2161,7 +2059,7 @@
    }
   },
   {
-   "at_seconds": 679,
+   "at_seconds": 600,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2178,7 +2076,7 @@
    }
   },
   {
-   "at_seconds": 687,
+   "at_seconds": 608,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -2195,7 +2093,7 @@
    }
   },
   {
-   "at_seconds": 694,
+   "at_seconds": 615,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2212,7 +2110,7 @@
    }
   },
   {
-   "at_seconds": 694,
+   "at_seconds": 615,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2229,7 +2127,7 @@
    }
   },
   {
-   "at_seconds": 709,
+   "at_seconds": 630,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2246,7 +2144,7 @@
    }
   },
   {
-   "at_seconds": 709,
+   "at_seconds": 630,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2263,7 +2161,7 @@
    }
   },
   {
-   "at_seconds": 724,
+   "at_seconds": 645,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2280,7 +2178,7 @@
    }
   },
   {
-   "at_seconds": 724,
+   "at_seconds": 645,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2297,7 +2195,7 @@
    }
   },
   {
-   "at_seconds": 739,
+   "at_seconds": 660,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2314,7 +2212,7 @@
    }
   },
   {
-   "at_seconds": 739,
+   "at_seconds": 660,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2331,7 +2229,7 @@
    }
   },
   {
-   "at_seconds": 754,
+   "at_seconds": 675,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2348,7 +2246,7 @@
    }
   },
   {
-   "at_seconds": 754,
+   "at_seconds": 675,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2365,7 +2263,7 @@
    }
   },
   {
-   "at_seconds": 769,
+   "at_seconds": 690,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2382,7 +2280,7 @@
    }
   },
   {
-   "at_seconds": 769,
+   "at_seconds": 690,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2399,7 +2297,7 @@
    }
   },
   {
-   "at_seconds": 784,
+   "at_seconds": 705,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2416,7 +2314,7 @@
    }
   },
   {
-   "at_seconds": 784,
+   "at_seconds": 705,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2433,7 +2331,7 @@
    }
   },
   {
-   "at_seconds": 795,
+   "at_seconds": 715,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -2450,7 +2348,7 @@
    }
   },
   {
-   "at_seconds": 799,
+   "at_seconds": 720,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2467,7 +2365,7 @@
    }
   },
   {
-   "at_seconds": 799,
+   "at_seconds": 720,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2484,7 +2382,7 @@
    }
   },
   {
-   "at_seconds": 814,
+   "at_seconds": 735,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2501,7 +2399,7 @@
    }
   },
   {
-   "at_seconds": 814,
+   "at_seconds": 735,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2518,7 +2416,7 @@
    }
   },
   {
-   "at_seconds": 824,
+   "at_seconds": 745,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -2535,7 +2433,7 @@
    }
   },
   {
-   "at_seconds": 829,
+   "at_seconds": 750,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2552,7 +2450,7 @@
    }
   },
   {
-   "at_seconds": 829,
+   "at_seconds": 750,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2569,7 +2467,7 @@
    }
   },
   {
-   "at_seconds": 844,
+   "at_seconds": 765,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2586,7 +2484,7 @@
    }
   },
   {
-   "at_seconds": 844,
+   "at_seconds": 765,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2603,7 +2501,7 @@
    }
   },
   {
-   "at_seconds": 846,
+   "at_seconds": 766,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -2620,7 +2518,7 @@
    }
   },
   {
-   "at_seconds": 855,
+   "at_seconds": 776,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -2637,7 +2535,7 @@
    }
   },
   {
-   "at_seconds": 859,
+   "at_seconds": 780,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2654,7 +2552,7 @@
    }
   },
   {
-   "at_seconds": 859,
+   "at_seconds": 780,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2671,7 +2569,7 @@
    }
   },
   {
-   "at_seconds": 869,
+   "at_seconds": 790,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -2688,7 +2586,7 @@
    }
   },
   {
-   "at_seconds": 874,
+   "at_seconds": 795,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2705,7 +2603,7 @@
    }
   },
   {
-   "at_seconds": 874,
+   "at_seconds": 795,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2722,7 +2620,7 @@
    }
   },
   {
-   "at_seconds": 885,
+   "at_seconds": 806,
    "payload": {
     "kind": "sensor",
     "node_id": "lk-irrigation/rathnapura",
@@ -2739,7 +2637,7 @@
    }
   },
   {
-   "at_seconds": 889,
+   "at_seconds": 810,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2756,7 +2654,7 @@
    }
   },
   {
-   "at_seconds": 889,
+   "at_seconds": 810,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2773,7 +2671,24 @@
    }
   },
   {
-   "at_seconds": 904,
+   "at_seconds": 818,
+   "payload": {
+    "kind": "sensor",
+    "node_id": "lk-irrigation/rathnapura",
+    "sensor_id": "water-level",
+    "measurement_id": "lkirr-rathnapura-1764398146",
+    "type": "water_level",
+    "value": 43.9,
+    "unit": "cm",
+    "location": {
+     "lat": 6.6828,
+     "lon": 80.3992,
+     "area_id": "ratnapura-demo-river"
+    }
+   }
+  },
+  {
+   "at_seconds": 825,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2790,7 +2705,7 @@
    }
   },
   {
-   "at_seconds": 904,
+   "at_seconds": 825,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2807,7 +2722,24 @@
    }
   },
   {
-   "at_seconds": 919,
+   "at_seconds": 834,
+   "payload": {
+    "kind": "sensor",
+    "node_id": "lk-irrigation/rathnapura",
+    "sensor_id": "water-level",
+    "measurement_id": "lkirr-rathnapura-1764401905",
+    "type": "water_level",
+    "value": 43.4,
+    "unit": "cm",
+    "location": {
+     "lat": 6.6828,
+     "lon": 80.3992,
+     "area_id": "ratnapura-demo-river"
+    }
+   }
+  },
+  {
+   "at_seconds": 840,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2824,7 +2756,7 @@
    }
   },
   {
-   "at_seconds": 919,
+   "at_seconds": 840,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2841,7 +2773,24 @@
    }
   },
   {
-   "at_seconds": 934,
+   "at_seconds": 848,
+   "payload": {
+    "kind": "sensor",
+    "node_id": "lk-irrigation/rathnapura",
+    "sensor_id": "water-level",
+    "measurement_id": "lkirr-rathnapura-1764405262",
+    "type": "water_level",
+    "value": 43.1,
+    "unit": "cm",
+    "location": {
+     "lat": 6.6828,
+     "lon": 80.3992,
+     "area_id": "ratnapura-demo-river"
+    }
+   }
+  },
+  {
+   "at_seconds": 855,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2858,7 +2807,7 @@
    }
   },
   {
-   "at_seconds": 934,
+   "at_seconds": 855,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2875,7 +2824,7 @@
    }
   },
   {
-   "at_seconds": 949,
+   "at_seconds": 870,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2892,7 +2841,7 @@
    }
   },
   {
-   "at_seconds": 949,
+   "at_seconds": 870,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2909,7 +2858,24 @@
    }
   },
   {
-   "at_seconds": 964,
+   "at_seconds": 879,
+   "payload": {
+    "kind": "sensor",
+    "node_id": "lk-irrigation/rathnapura",
+    "sensor_id": "water-level",
+    "measurement_id": "lkirr-rathnapura-1764412569",
+    "type": "water_level",
+    "value": 42.25,
+    "unit": "cm",
+    "location": {
+     "lat": 6.6828,
+     "lon": 80.3992,
+     "area_id": "ratnapura-demo-river"
+    }
+   }
+  },
+  {
+   "at_seconds": 885,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2926,7 +2892,7 @@
    }
   },
   {
-   "at_seconds": 964,
+   "at_seconds": 885,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2943,7 +2909,24 @@
    }
   },
   {
-   "at_seconds": 979,
+   "at_seconds": 895,
+   "payload": {
+    "kind": "sensor",
+    "node_id": "lk-irrigation/rathnapura",
+    "sensor_id": "water-level",
+    "measurement_id": "lkirr-rathnapura-1764416596",
+    "type": "water_level",
+    "value": 41.75,
+    "unit": "cm",
+    "location": {
+     "lat": 6.6828,
+     "lon": 80.3992,
+     "area_id": "ratnapura-demo-river"
+    }
+   }
+  },
+  {
+   "at_seconds": 900,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2960,7 +2943,7 @@
    }
   },
   {
-   "at_seconds": 979,
+   "at_seconds": 900,
    "payload": {
     "kind": "sensor",
     "node_id": "open-meteo/era5",
@@ -2990,7 +2973,7 @@
   "soil"
  ],
  "real": true,
- "replay_minutes": 16.3,
+ "replay_minutes": 15.0,
  "assumptions": [
   "River level converted from metres to the Sentinel's tabletop centimetres at 0.20 m per cm (the scale in data/reference/sensor_map.yaml).",
   "Rainfall and soil moisture are ERA5 reanalysis (about 11-25 km cells), not gauge readings; soil moisture is scaled to percent of an assumed 0.5 m3/m3 saturation.",
