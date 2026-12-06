@@ -94,7 +94,7 @@ function SignIn() {
   const me = usePoll<{ name: string; role: string; dev_mode: boolean }>("/am/v1/me", 15000);
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState(token.get());
-  if (me.data?.dev_mode && !open) return <div className="who">Open demo mode <a onClick={() => setOpen(true)}>sign in</a></div>;
+  if (me.data?.dev_mode && !open) return <div className="who">Open demo mode · <a onClick={() => setOpen(true)}>Sign in</a></div>;
   return (
     <div className="who">
       {me.data && !me.data.dev_mode && <div>Signed in: <b>{me.data.name}</b> ({me.data.role})</div>}
@@ -113,14 +113,13 @@ interface Me { name: string; role: string; dev_mode: boolean; permissions: strin
 /* In open demo mode everyone is an admin; this picks whose view to show. It changes the view only. */
 function ViewAs({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
-    <div className="role-card">
-      <b>View as</b>
+    <label className="role-card">
+      <span>View as</span>
       <select value={value} onChange={(e) => onChange(e.target.value)} aria-label="Show the console as this person sees it">
         <option value="">Full console (admin)</option>
         {Object.values(VIEWS).map((v) => <option key={v.role} value={v.role}>{v.label}</option>)}
       </select>
-      <span>Demo mode: shows each person's view. What they may do is set by their access code.</span>
-    </div>
+    </label>
   );
 }
 
@@ -203,7 +202,7 @@ export function App() {
       <nav className="nav">
         <div className="brand">
           <span className="mark"><Icon name="shield" size={18} /></span>
-          <span>ATLAS<small>{view ? view.label : "Disaster response coordinator"}</small></span>
+          <span>ATLAS<small>Ratnapura district</small></span>
         </div>
         {view ? view.nav.map(link) : OPERATIONS.map(link)}
         {!view && (
@@ -224,8 +223,14 @@ export function App() {
       <div className="main">
         <ReplayBanner />
         <LiveBanner />
-        {me.data?.dev_mode && view && <div className="preview-strip"><b>Viewing as {view.label}.</b> {view.blurb}</div>}
-        {item && page !== "map" && <div className="topbar"><h1>{item.title}</h1>{isTech && <span className="chip">technical</span>}</div>}
+        {item && page !== "map" && (
+          <header className="topbar">
+            <div><h1>{item.title}</h1>{view && page === view.home && <p>{view.blurb}</p>}</div>
+            <span className="sp" />
+            {isTech && <span className="chip">technical</span>}
+            {view && <span className="viewer"><Icon name="user" size={15} />{view.label}{me.data?.dev_mode ? " view" : ""}</span>}
+          </header>
+        )}
         {body}
       </div>
     </div>

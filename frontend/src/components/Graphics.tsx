@@ -76,19 +76,20 @@ export function useSituation(ms = 4000) {
 export type Situation = ReturnType<typeof useSituation>;
 
 /** One sentence: what is happening, for the top of a page. */
-export function headline(s: Situation): { tone: "ok" | "warn" | "bad"; title: string; text: string } {
+export function headline(s: Situation): { tone: "ok" | "warn" | "bad"; kicker: string; title: string; text: string } {
   const r = s.river;
   const stage = r ? (r.level >= r.major_flood_m ? "above major flood level" : r.level >= r.minor_flood_m ? "above minor flood level" : r.level >= r.alert_m ? "above alert level" : null) : null;
   const where = s.incident ? place(s.incident.incident_id) : "the district";
   const waiting = s.approvals.length;
   if (!s.incident) {
     return stage
-      ? { tone: "warn", title: `The Kalu Ganga is ${stage} at Ratnapura`, text: "No incident is open yet. ATLAS is watching the gauge." }
-      : { tone: "ok", title: "No incident is open", text: r ? `The Kalu Ganga at Ratnapura is at ${r.level.toFixed(2)} m, below the ${r.alert_m} m alert level.` : "Check that the data sources are reporting before relying on this." };
+      ? { tone: "warn", kicker: "River watch", title: `The Kalu Ganga is ${stage} at Ratnapura`, text: "No incident is open yet. ATLAS is watching the gauge." }
+      : { tone: "ok", kicker: "All quiet", title: "No incident is open", text: r ? `The Kalu Ganga at Ratnapura is at ${r.level.toFixed(2)} m, below the ${r.alert_m} m alert level.` : "Check that the data sources are reporting before relying on this." };
   }
   const hazard = s.op?.hazard ? `${s.op.hazard[0].toUpperCase()}${s.op.hazard.slice(1)}` : "Incident";
   return {
     tone: waiting ? "warn" : "bad",
+    kicker: waiting ? "Open incident · decision needed" : "Open incident",
     title: `${hazard} at ${where}${s.op?.level ? `, level ${s.op.level}` : ""}`,
     text: [stage && `The river is ${stage}.`, s.people.total ? `${s.people.total} people are planned to move.` : "",
       waiting ? `${waiting} decision${waiting > 1 ? "s wait" : " waits"} for a person.` : "No decision is waiting."].filter(Boolean).join(" "),
@@ -170,7 +171,7 @@ export function ResponseSteps({ s }: { s: Situation }) {
       {current !== 0 && <line x1={0} x2={(current < 0 ? steps.length - 1 : current) * step} y1={18} y2={18} stroke="var(--ok)" strokeWidth={4} strokeLinecap="round" />}
       {steps.map((x, i) => {
         const isNow = i === current;
-        const fill = x.done ? "var(--ok)" : isNow ? (x.now ? "var(--warn)" : "var(--accent)") : "var(--panel)";
+        const fill = x.done ? "var(--ok)" : isNow ? (x.now ? "var(--warn-fill, var(--warn))" : "var(--accent)") : "var(--panel)";
         return (
           <g key={x.label} transform={`translate(${i * step},0)`}>
             <circle cx={0} cy={18} r={9} fill={fill} stroke={x.done || isNow ? fill : "var(--line)"} strokeWidth={2} />
@@ -193,7 +194,7 @@ export function PeopleMoved({ s }: { s: Situation }) {
   const parts = [
     { n: sheltered, label: "In a shelter", color: "var(--ok)" },
     { n: moving, label: "On the way", color: "var(--water)" },
-    { n: toReach, label: "Not reached yet", color: "var(--warn)" },
+    { n: toReach, label: "Not reached yet", color: "var(--warn-fill, var(--warn))" },
   ];
   let x = 0;
   return (
@@ -219,7 +220,7 @@ export function ShelterBars({ s }: { s: Situation }) {
     <div style={{ display: "grid", gap: 12 }}>
       {shelters.map((x) => {
         const used = x.occupancy ?? x.expected ?? 0, pct = used / x.capacity;
-        const color = pct > 1 ? "var(--bad)" : pct >= 0.85 ? "var(--warn)" : "var(--ok)";
+        const color = pct > 1 ? "var(--bad)" : pct >= 0.85 ? "var(--warn-fill, var(--warn))" : "var(--ok)";
         return (
           <div key={x.id}>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 4 }}>

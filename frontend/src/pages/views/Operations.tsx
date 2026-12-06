@@ -1,6 +1,11 @@
-import { Icon } from "../../components/Icon";
 import { headline, LANES, missionPlace, peopleIn, PeopleMoved, RiverGauge, ShelterBars, TeamsAndRoads, useSituation } from "../../components/Graphics";
 import { ago } from "../../plain";
+
+/** Mission exceptions come from the engine as "not acknowledged within 300s"; say it in plain words. */
+function plainException(text: string): string {
+  const m = /not acknowledged within (\d+)\s*s/i.exec(text);
+  return m ? `No reply from the team in ${Math.round(+m[1] / 60)} min` : text;
+}
 
 /* Evacuation lead: who is moving where, which shelters are filling, which roads are blocked. */
 export function OperationsPage() {
@@ -12,15 +17,14 @@ export function OperationsPage() {
   return (
     <div className="page ops">
       <div className={`headline ${h.tone}`}>
-        <span className="hl-icon"><Icon name="team" size={22} /></span>
-        <div><h2>{h.title}</h2><p>{h.text}</p></div>
+        <div className="hl-body"><span className="kicker"><i />{h.kicker}</span><h2>{h.title}</h2><p>{h.text}</p></div>
         <div className="hl-actions">
           {roadReports.length > 0 && <a className="btn primary" href="#/field-reports">{roadReports.length} road report{roadReports.length > 1 ? "s" : ""} to check</a>}
           <a className="btn" href="#/map">Map</a>
         </div>
       </div>
 
-      <div className="cols" style={{ gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)" }}>
+      <div className="cols three">
         <div className="card"><div className="section-title"><h2>People</h2></div><PeopleMoved s={s} /></div>
         <div className="card"><div className="section-title"><h2>Shelters</h2></div><ShelterBars s={s} /></div>
         <div className="card"><div className="section-title"><h2>Teams and roads</h2></div><TeamsAndRoads s={s} /></div>
@@ -42,7 +46,7 @@ export function OperationsPage() {
                       {m.status === "in_progress" && (
                         <svg viewBox="0 0 100 6" width="100%" height={6} aria-label={`${m.progress}% done`}><rect width={100} height={6} rx={3} fill="var(--panel2)" /><rect width={m.progress} height={6} rx={3} fill="var(--water)" /></svg>
                       )}
-                      {m.exception && <span style={{ color: "var(--bad)" }}>{m.exception}</span>}
+                      {m.exception && <span className="ticket-flag">{plainException(m.exception)}</span>}
                       <span className="sm muted">updated {ago(m.updated_at)}</span>
                     </a>
                   ))}
