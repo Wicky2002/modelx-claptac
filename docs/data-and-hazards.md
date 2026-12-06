@@ -20,8 +20,9 @@ python -m atlas.datasets catalog                          # rebuild the hazard h
 
 | Source | Hazards | Kind | Verified | What we found |
 |---|---|---|---|---|
-| lk_irrigation (Irrigation Dept gauges) | flood | readings | yes | 40 stations with the department's alert, minor and major flood levels; history from Nov 2025. Ratnapura peaked at 10.21 m on 28 Nov 2025 (major flood is 9.5 m) |
+| lk_irrigation (Irrigation Dept gauges) | flood | readings | yes | 40 stations with the department's alert, minor and major flood levels; history from Nov 2025. Ratnapura peaked at 10.21 m on 28 Nov 2025 (major flood is 9.5 m). File names are Sri Lanka time (UTC+5:30); each reading's `time_ut` is UTC |
 | Open-Meteo (ERA5) | flood, landslide, cyclone | readings | yes | hourly rain and soil moisture, 11-25 km cells: reanalysis, not gauges |
+| Open-Meteo (forecast API) | flood | readings | yes | live mode's rain: the last 3 days and the next 2, from weather models. Soil moisture is not used live, because its layers differ from the ERA5 layer the soil threshold was set on |
 | GDACS | flood, cyclone, quake, drought, volcano, wildfire | events | yes | 51 Sri Lanka events since 2015 with Green/Orange/Red; Ditwah is Orange for both storm and flood |
 | IBTrACS (North Indian) | cyclone | events | yes | 94 storms within 600 km since 1980; Ditwah 2025 passed 44 km away |
 | NOAA tsunami run-ups | tsunami | events | yes | 11 events; 2004 has 274 run-up records, peak 12.5 m |
@@ -65,6 +66,26 @@ before the river rises, then of flood).
 
 Played through the whole system (A1 to A9) they trigger on soil saturation first, then rainfall, then the
 river, and A3 replans as roads close until its bound, at which point it asks a human: a realistic ending.
+
+The gauge part of `ratnapura-ditwah-2025` was rebuilt on 6 Dec 2026. Before then the adapter read the
+upstream file names (Sri Lanka time) as UTC, so the gauge started 5.5 h before its label while the rain
+did not. Now both cover the labelled window. The trigger time and lead time did not change
+(`docs/evaluation.md`).
+
+## Live mode
+
+`atlas/ingest/live.py`, started from the console or `POST /play/live/start`. Every 10 minutes (60 s to
+1 h) it reads the Ratnapura gauge's last 72 hours and Open-Meteo's recent rain. It sends the newest
+readings through A1 as ordinary sensor readings, each once, and runs the river forecast
+(`docs/river-forecast.md`).
+
+- **Freshness per source.** The gauge reports about hourly, so A1 accepts readings from
+  `sensor:lk-irrigation/` and `sensor:open-meteo/` up to 2 hours old (`source_freshness_seconds` in
+  `config/sentinel.yaml`). Every other sensor keeps the 5-minute limit.
+- **Nothing is filled in.** The console shows each reading's age and marks the gauge stale after 2 hours.
+  If a source fails, the last good value stays on screen with its own time and the error.
+- **Rain is a model estimate**, labelled as such; the next 24 hours are a forecast and never reach A1.
+- Live mode and a replay cannot run at once (409), so the two never mix in the picture.
 
 ### Assumptions to state when presenting
 - River metres become the Sentinel's tabletop centimetres at 0.20 m per cm (`sensor_map.yaml`): the

@@ -306,8 +306,9 @@ def test_lk_adapter_lists_files_reads_them_and_builds_readings(monkeypatch):
 
     def fake_fetch(url, **kw):
         key = "-".join(url.rsplit("/", 1)[1][11:19].split("-"))
+        # File names are Sri Lanka time (UTC+05:30); the reading inside holds the true UTC time.
         when = datetime.strptime(url.rsplit("/", 1)[1][:-5], "%Y-%m-%d-%H-%M-%S").replace(
-            tzinfo=UTC
+            tzinfo=lk_irrigation.SRI_LANKA
         )
         return json.dumps(
             {
@@ -322,9 +323,11 @@ def test_lk_adapter_lists_files_reads_them_and_builds_readings(monkeypatch):
     readings = lk_irrigation.LkIrrigation().readings(
         "ratnapura-demo-river",
         datetime(2025, 11, 28, tzinfo=UTC),
-        datetime(2025, 11, 28, 23, tzinfo=UTC),
+        datetime(2025, 11, 28, 19, tzinfo=UTC),
     )
-    assert [r.value for r in readings] == [51.05, 50.0]  # only the 28th, oldest first, in sensor cm
+    # 29 Nov 01:00 in Sri Lanka is 28 Nov 19:30 UTC, just past the window, so it is left out.
+    assert [r.value for r in readings] == [51.05, 50.0]  # oldest first, in sensor cm
+    assert readings[0].timestamp == datetime(2025, 11, 28, 7, 2, 35, tzinfo=UTC)
     assert all(r.unit == "cm" and r.location.area_id == "ratnapura-demo-river" for r in readings)
     assert len({r.measurement_id for r in readings}) == 2
 

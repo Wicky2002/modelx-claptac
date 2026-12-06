@@ -1,0 +1,28 @@
+key: lk-irrigation-ratnapura
+name: Sri Lanka Irrigation Department river water levels, Kalu Ganga at Ratnapura
+origin: Readings from the Irrigation Department's Hydrology and Disaster Management Division dashboard, scraped about hourly into a public Git repository by Nuwan I. Senaratna (github.com/nuuuwan/lk_irrigation).
+version: Repository state of 6 December 2026. The data keeps growing; the readings used are listed by time in data/splits/lk-irrigation-ratnapura.json.
+doi: null
+url: https://github.com/nuuuwan/lk_irrigation
+licence: MIT (the repository). The department publishes the readings openly on its dashboard; we found no separate terms of use for them.
+licence_source: The repository's LICENSE file, checked 6 December 2026
+coverage: One station (Rathnapura, Kalu Ganga), 9,022 readings from 23 November 2025 05:38 UTC to 6 December 2026 07:45 UTC, about one an hour. Includes Cyclone Ditwah (peak 10.21 m on 28 November 2025).
+variables:
+  - Station name
+  - Reading time (UTC seconds)
+  - Water level in metres
+  - The station's alert (5.2 m), minor flood (7.5 m) and major flood (9.5 m) levels, from the repository's station list
+label_meaning: No labels. The forecast target is the level itself 1, 3, 6 and 12 hours later.
+missingness: 12 gaps longer than 3 hours, the longest 22 hours (10 March 2026). A 7-hour gap starts at 16:33 UTC on 28 November 2025, at the Ditwah peak. One reading of exactly 0.0 m (17 December 2025) and 12 jumps of more than 1.5 m between consecutive readings, several of them one-reading spikes that reverse within an hour. None of these were removed before training.
+permitted_use: Research and public-interest use with attribution to the department and the repository. No personal data.
+limits:
+  - One station. Ratnapura is near the top of the gauged Kalu Ganga, so no upstream gauge gives earlier warning.
+  - Spikes and gaps were not cleaned; the model saw them in training.
+  - The repository's file names are Sri Lanka time; the reading inside carries the true UTC time, which is what we use.
+  - Thirteen months hold one major flood (Ditwah, in the training split). The test months reached minor flood (8.68 m) but not major.
+file: rathnapura_levels.csv, built from the cached JSON readings (time, level_m)
+size_bytes: 287590
+sha256: c2b1b8f1f3df1073145e264f13019988bc7a05d68f0671a8b20e1a5638e180d6
+verified: true
+verification: Licence read from the repository. Reading times checked against file names (file names are UTC+05:30). The department's own archive was not compared.
+split_file: lk-irrigation-ratnapura.json

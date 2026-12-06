@@ -24,7 +24,7 @@ import json
 import os
 import re
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from pydantic import BaseModel
 
@@ -37,6 +37,7 @@ RAW = "https://raw.githubusercontent.com/nuuuwan/lk_irrigation/main/"
 API = "https://api.github.com/repos/nuuuwan/lk_irrigation/"
 METRES_PER_CM = 0.20  # keep equal to data/reference/sensor_map.yaml
 STAGE_ORDER = ("normal", "alert", "minor_flood", "major_flood")
+SRI_LANKA = timezone(timedelta(hours=5, minutes=30))
 
 
 def slug(text: str) -> str:
@@ -112,11 +113,16 @@ class LkIrrigation:
             )
         return out
 
-    def _files(self, station: Station, *, offline: bool) -> list[tuple[datetime, str]]:
+    def _files(
+        self, station: Station, *, offline: bool, listing_max_age_s: float = 6 * 3600
+    ) -> list[tuple[datetime, str]]:
         """(time, repo path) for every reading the station has, oldest first."""
         parent, _, leaf = station.path.rpartition("/")
         listing = fetch_json(
-            f"{API}contents/{parent}", offline=offline, max_age_s=6 * 3600, headers=_api_headers()
+            f"{API}contents/{parent}",
+            offline=offline,
+            max_age_s=listing_max_age_s,
+            headers=_api_headers(),
         )
         sha = next((x["sha"] for x in listing if x["name"] == leaf), None)
         if sha is None:
@@ -125,7 +131,7 @@ class LkIrrigation:
             f"{API}git/trees/{sha}",
             params={"recursive": 1},
             offline=offline,
-            max_age_s=6 * 3600,
+            max_age_s=listing_max_age_s,
             headers=_api_headers(),
         )
         files = []
@@ -134,15 +140,28 @@ class LkIrrigation:
                 r"(\d{4})-(\d{2})-(\d{2})-(\d{2})-(\d{2})-(\d{2})\.json$", node["path"]
             )
             if node["type"] == "blob" and match:
-                when = datetime(*map(int, match.groups()), tzinfo=timezone.utc)
+                # File names are Sri Lanka time; the reading inside carries the true UTC time.
+                when = datetime(*map(int, match.groups()), tzinfo=SRI_LANKA).astimezone(
+                    timezone.utc
+                )
                 files.append((when, f"{station.path}/{node['path']}"))
         return sorted(files)
 
     def levels(
-        self, station: Station, start: datetime, end: datetime, *, offline: bool = False
+        self,
+        station: Station,
+        start: datetime,
+        end: datetime,
+        *,
+        offline: bool = False,
+        listing_max_age_s: float = 6 * 3600,
     ) -> list[tuple[datetime, float]]:
-        """(time, level in metres) for the window, oldest first."""
-        wanted = [(t, p) for t, p in self._files(station, offline=offline) if start <= t <= end]
+        """(time, level in metres) for the window, oldest first.
+
+        ``listing_max_age_s`` is how old the cached list of files may be; live mode asks for minutes.
+        """
+        files = self._files(station, offline=offline, listing_max_age_s=listing_max_age_s)
+        wanted = [(t, p) for t, p in files if start <= t <= end]
         if not wanted:
             return []
 

@@ -31,8 +31,12 @@ def test_strict_mode_runs_at_real_speed(scenario):
     assert 40 * 3600 < span < 60 * 3600  # days, not the demo's 16 minutes
 
 
-def test_times_come_from_the_gauge_not_the_local_time_label(scenario):
-    assert ditwah.origin_of(scenario) == datetime(2025, 11, 26, 18, 42, 31, tzinfo=timezone.utc)
+def test_the_clock_starts_at_the_scenarios_own_time_zero(scenario):
+    origin = ditwah.origin_of(scenario)
+    assert origin == datetime(2025, 11, 27, tzinfo=timezone.utc)
+    assert origin == datetime.fromisoformat(scenario["real_start"])  # the label is true UTC
+    first_gauge = next(e for e in ditwah.entries_for(scenario, "strict"))
+    assert first_gauge["at_seconds"] == 32 * 60 + 54  # 00:32:54 UTC, at its own recorded time
 
 
 def test_scenario_carries_the_checked_anchors(scenario):
@@ -76,7 +80,14 @@ def spec():
 
 def test_model_card_states_what_the_registry_holds(runtime):
     card = model_card(runtime.models.register(spec()))
-    for expected in ("radar_flood v1", "`mmflood`: 1.0", "`iou`: 0.61", "0.42", "candidate", "drive://"):
+    for expected in (
+        "radar_flood v1",
+        "`mmflood`: 1.0",
+        "`iou`: 0.61",
+        "0.42",
+        "candidate",
+        "drive://",
+    ):
         assert expected in card
 
 

@@ -42,6 +42,9 @@ async def replay_status(request: Request):
 
 @router.post("/scenarios/start", dependencies=requires(rbac.SCENARIO_RUN))
 async def replay_start(body: StartReplay, request: Request):
+    live = getattr(request.app.state, "live", None)
+    if live is not None and live.running():
+        raise HTTPException(409, "live mode is running; stop it before starting a drill")
     try:
         return request.app.state.replay.start(body.scenario, body.speed)
     except KeyError as exc:
@@ -53,6 +56,37 @@ async def replay_start(body: StartReplay, request: Request):
 @router.post("/scenarios/stop", dependencies=requires(rbac.SCENARIO_RUN))
 async def replay_stop(request: Request):
     return request.app.state.replay.stop()
+
+
+class StartLive(BaseModel):
+    interval_s: float | None = Field(default=None, ge=60, le=3600)
+
+
+@router.get("/live", dependencies=requires(rbac.SCENARIO_READ))
+async def live_status(request: Request):
+    """Today's real gauge and rain for the demo area, and the river forecast when one is loaded."""
+    return request.app.state.live.status()
+
+
+@router.post("/live/start", dependencies=requires(rbac.SCENARIO_RUN))
+async def live_start(request: Request, body: StartLive | None = None):
+    if request.app.state.replay.status().get("state") == "running":
+        raise HTTPException(409, "a drill is running; stop it before switching to live mode")
+    try:
+        return request.app.state.live.start(body.interval_s if body else None)
+    except (RuntimeError, ValueError) as exc:
+        raise HTTPException(409 if isinstance(exc, RuntimeError) else 422, str(exc)) from exc
+
+
+@router.post("/live/refresh", dependencies=requires(rbac.SCENARIO_RUN))
+async def live_refresh(request: Request):
+    """Fetch now instead of waiting for the next poll."""
+    return await request.app.state.live.poll_once()
+
+
+@router.post("/live/stop", dependencies=requires(rbac.SCENARIO_RUN))
+async def live_stop(request: Request):
+    return request.app.state.live.stop()
 
 
 @router.post("/inject", dependencies=requires(rbac.INJECT_CREATE), status_code=202)

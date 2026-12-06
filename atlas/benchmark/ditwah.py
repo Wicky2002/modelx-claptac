@@ -44,9 +44,12 @@ def _measured(entry: dict) -> int:
 
 
 def origin_of(scenario: dict) -> datetime:
-    """The first gauge reading's true time. The file's ``real_start`` label is local, not UTC."""
-    first = next(e for e in scenario["events"] if not is_reanalysis(e))
-    return datetime.fromtimestamp(_measured(first), timezone.utc)
+    """The scenario's time zero: the true time of its earliest reading, of any kind.
+
+    ``at_seconds`` in the file and the arrival times in ``entries_for`` both count from this reading,
+    so the replay clock must start here too, or every reading is processed late.
+    """
+    return datetime.fromtimestamp(_measured(scenario["events"][0]), timezone.utc)
 
 
 def entries_for(scenario: dict, mode: str) -> list[dict]:
@@ -55,7 +58,7 @@ def entries_for(scenario: dict, mode: str) -> list[dict]:
         return scenario["events"]
     if mode not in MODES:
         raise ValueError(f"unknown mode {mode}")
-    speedup, start = scenario["speedup"], _measured(scenario["events"][0])
+    speedup, start = scenario["speedup"], int(origin_of(scenario).timestamp())
     out = []
     for entry in scenario["events"]:
         if is_reanalysis(entry):

@@ -1,4 +1,5 @@
 import { SourceHealth } from "../components/SourceHealth";
+import { LiveRiver } from "../components/LiveRiver";
 import { usePoll, type Approval, type ScenarioInfo } from "../api";
 import { ago, describeAction, friendly, missionStatus, place, readable, type Alert, type Incident, type Mission, type Sitrep } from "../plain";
 
@@ -68,6 +69,7 @@ export function OverviewPage() {
         <a className="card stat" href="#/map"><div className="kpi" style={{ color: over.length ? "var(--bad)" : undefined }}>{over.length}<small>readings above the danger line</small></div></a>
       </div>
 
+      {replay.data?.state !== "running" && <LiveRiver compact />}
       <SourceHealth />
       <div className="grid g2">
         <div className="card">
@@ -89,7 +91,10 @@ export function OverviewPage() {
               <div className="row" style={{ justifyContent: "space-between" }}>
                 <span>{SENSOR[s.sensor_type] ?? s.sensor_type} <span className="muted sm">· {friendly(s.node_id.split("/").pop())}</span></span>
                 <b style={{ color: s.threshold != null && s.value >= s.threshold ? "var(--bad)" : undefined }}>
-                  {s.value.toFixed(1)} {s.unit}{s.threshold != null && <span className="muted sm"> / danger {s.threshold}</span>}
+                  {s.node_id.startsWith("lk-irrigation/") && s.unit === "cm"
+                    // A real river gauge, shown in metres (0.20 m of river per tabletop cm, data/reference/sensor_map.yaml).
+                    ? <>{(s.value * 0.2).toFixed(2)} m{s.threshold != null && <span className="muted sm"> / danger {(s.threshold * 0.2).toFixed(1)} m</span>}</>
+                    : <>{s.value.toFixed(1)} {s.unit}{s.threshold != null && <span className="muted sm"> / danger {s.threshold}</span>}</>}
                 </b>
               </div>
               {s.history && <Spark values={s.history.slice(-40)} threshold={s.threshold} />}

@@ -1,7 +1,9 @@
 """The trained models' registry records, so model review shows what was actually trained.
 
-The weights stay outside git and off the server, so these versions are registered as candidates and
-never bound to a predictor: predict() keeps answering "no model", and the agents keep their rules.
+The radar and report weights stay outside git and off the server, so those versions are registered as
+candidates and never bound to a predictor: predict() keeps answering "no model", and the agents keep their
+rules. The river forecast is small and ships in data/models; live mode shows it to the officer, and it
+feeds no agent.
 The metrics are the held-out results in docs/evaluation.md. Each test set was scored once.
 
 Registering is idempotent, so it runs on every start. Turned on with ATLAS_REGISTER_TRAINED_MODELS=1
@@ -16,7 +18,8 @@ from atlas.learning.contracts import (
     REPORT_CLASSIFIER,
     REPORT_CLASSIFIER_FEATURES,
 )
-from atlas.learning.registry import ModelSpec
+from atlas.learning.registry import FeatureSpec, ModelSpec
+from atlas.learning.river_forecast import FEATURES as RIVER_FEATURES
 
 NOT_DEPLOYED = "not-deployed:weights-kept-outside-git"
 MMFLOOD = {"mmflood": "1.0.0, MMFlood event splits (54 train, 7 val, 34 test events)"}
@@ -81,7 +84,8 @@ TRAINED = (
         },
         operating_threshold=None,
         artifact_uri=NOT_DEPLOYED,
-    ),    ModelSpec(
+    ),
+    ModelSpec(
         name=REPORT_CLASSIFIER,
         version="d4-xlmr",
         task=(
@@ -102,5 +106,35 @@ TRAINED = (
 )
 
 
+RIVER_FORECAST = ModelSpec(
+    name="river_forecast",
+    version="river-forecast-20261206",
+    task=(
+        "Kalu Ganga level at Ratnapura 1, 3, 6 and 12 hours ahead, as 10/50/90% quantiles, from the "
+        "gauge's recent levels and the last 48 hours of rain. Shown to the officer in live mode; it "
+        "feeds no agent and never raises or holds back an alarm, so it does not go through predict()."
+    ),
+    feature_schema={name: FeatureSpec(type="float", nullable=True) for name in RIVER_FEATURES},
+    dataset_versions={
+        "lk-irrigation-ratnapura": "data/splits/lk-irrigation-ratnapura.json (test 11 Oct to 6 Dec 2026)",
+        "open-meteo-historical-forecast": "hourly precipitation, best-match models",
+    },
+    metrics={
+        "test_mae_1h_m": 0.048,
+        "test_mae_1h_persistence_m": 0.099,
+        "test_mae_3h_m": 0.152,
+        "test_mae_3h_persistence_m": 0.266,
+        "test_mae_6h_m": 0.33,
+        "test_mae_6h_persistence_m": 0.479,
+        "test_mae_12h_m": 0.607,
+        "test_mae_12h_persistence_m": 0.736,
+        "test_coverage_80_6h": 0.666,
+        "val_mae_6h_m": 0.195,
+    },
+    operating_threshold=None,
+    artifact_uri="data/models/river_forecast.json.gz",
+)
+
+
 def register_trained(registry) -> list:
-    return [registry.register(spec) for spec in TRAINED]
+    return [registry.register(spec) for spec in (*TRAINED, RIVER_FORECAST)]

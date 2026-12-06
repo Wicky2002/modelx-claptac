@@ -43,6 +43,11 @@ as candidates at start-up, so **Model review** lists them. Their `artifact_uri` 
 `not-deployed:weights-kept-outside-git`: the weights are not in the image, so no version is bound to
 `predict()` and the agents keep their rules.
 
+The fifth record is `river_forecast` (`river-forecast-20261206`). Its file *is* in the repository
+(`data/models/river_forecast.json.gz`, 1.7 MB) and live mode uses it, but only to show the officer a
+forecast with its range: it is not bound to `predict()`, feeds no agent and stays a candidate. See
+`docs/river-forecast.md`.
+
 ## A10 Data & Learning, promotion and rollback
 
 `system.learning` (A10, `atlas/agents/a10_data_learning.py`) has read-only views of the registry and

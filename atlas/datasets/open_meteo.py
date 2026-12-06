@@ -23,6 +23,7 @@ from atlas.ingest.sensors import SensorReading
 
 ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
 FLOOD = "https://flood-api.open-meteo.com/v1/flood"
+FORECAST = "https://api.open-meteo.com/v1/forecast"
 SATURATION_M3M3 = 0.50
 
 
@@ -72,6 +73,32 @@ class OpenMeteo:
             raise DatasetError(f"Open-Meteo returned no {key} data: {str(data)[:200]}")
         times = _parse_times(data[key])
         return {v: list(zip(times, data[key][v])) for v in variables}
+
+    def recent_rain(
+        self, lat: float, lon: float, *, offline: bool = False, max_age_s: float = 900
+    ) -> list[tuple[datetime, float | None]]:
+        """Hourly rain (mm) for the last three days, today and tomorrow from the forecast API.
+
+        ERA5 arrives about five days late, so live mode uses this instead. Past hours are the weather
+        models' best estimate, not a rain gauge; future hours are a forecast. Each value is the rain in
+        the hour ending at its time.
+        """
+        data = fetch_json(
+            FORECAST,
+            params={
+                "latitude": lat,
+                "longitude": lon,
+                "timezone": "UTC",
+                "hourly": "precipitation",
+                "past_days": 3,
+                "forecast_days": 2,
+            },
+            offline=offline,
+            max_age_s=max_age_s,
+        )
+        if "hourly" not in data:
+            raise DatasetError(f"Open-Meteo returned no hourly data: {str(data)[:200]}")
+        return list(zip(_parse_times(data["hourly"]), data["hourly"]["precipitation"]))
 
     def readings(
         self, area_id: str, start: datetime, end: datetime, *, offline: bool = False

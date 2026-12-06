@@ -12,7 +12,13 @@ def split_of(card):
 
 def test_every_training_dataset_has_a_card_and_a_committed_split():
     cards = load_cards()
-    assert {c.key for c in cards} == {"mmflood", "aifloodsense", "disaster-news", "mawiongrim"}
+    assert {c.key for c in cards} == {
+        "mmflood",
+        "aifloodsense",
+        "disaster-news",
+        "mawiongrim",
+        "lk-irrigation-ratnapura",
+    }
     for card in cards:
         assert set(split_of(card)["splits"]) == {"train", "val", "test"}
         assert len(card.sha256) == 64

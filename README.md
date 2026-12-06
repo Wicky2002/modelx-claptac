@@ -54,6 +54,12 @@ Then, in the console:
 
 Also try the landslide and earthquake drills.
 
+**Live mode (needs internet).** On **Overview** or **Practice drills**, press *Start live mode*. ATLAS
+reads today's real Kalu Ganga level at Ratnapura (Irrigation Department) and the rain around it every
+10 minutes, sends them through the Sentinel like any sensor, and shows a 12-hour river forecast with
+its range. Every number says how old it is; a silent gauge is shown as stale, never filled in. Live
+mode and drills cannot run at the same time.
+
 **Useful commands**
 
 ```bash
@@ -116,14 +122,14 @@ plain language. The second is for the people building and checking the system.
 
 | Page | What it is for |
 |---|---|
-| **Overview** | What is happening now, and what needs you: open incidents, decisions waiting, missions, sensors against their danger lines, the latest situation report. |
+| **Overview** | What is happening now, and what needs you: open incidents, decisions waiting, missions, sensors against their danger lines, the latest situation report, and in live mode the real river at Ratnapura with its forecast. |
 | **Incidents** | Each incident's assessment: who is at risk, what has been planned, and the gaps still open in the response. |
 | **Map** | A live 3D view of the area: streets or satellite, hills in 3D, live rain radar, roads coloured by how likely they are to be passable, evacuation routes, shelters, teams and sensors. Click anything to follow it. A guided tour flies through the situation, and a fly-along follows an evacuation route. |
 | **Decisions** | Actions ATLAS will not take without a person: what it wants to do, why, and why it needs you. Approve or reject; your name is recorded. |
 | **Alerts & reports** | Public alerts that went out (Sinhala, Tamil, English, and a standard CAP file for warning systems) and the situation reports for the operations room. |
 | **Teams & missions** | Work sent to rescue teams and vehicles, with buttons to record what a team reports by radio. |
 | **Ask ATLAS** | Questions in plain words. Answers come only from what the system has recorded; anything it cannot back up is struck out. |
-| **Practice drills** | Replay a real past disaster, and a one-click test of the safety rules. |
+| **Practice drills** | Live mode on real data, a replay of a real past disaster, and a one-click test of the safety rules. |
 
 **For technical staff** (collapsed by default): runs and traces, the event timeline, the agent graph,
 the agents (with pause and resume), AI advice with evidence, automatic evaluations, ten benchmark
@@ -178,8 +184,8 @@ flowchart TB
   end
 
   subgraph TRAIN["Offline training, each test set scored once"]
-    DS["Training datasets<br/>MMFlood · disaster-news articles<br/>Mawiongrim slope sensors"]
-    TR["Training and evaluation<br/>U-Nets · genetic-algorithm search<br/>XLM-R · LightGBM study"]
+    DS["Training datasets<br/>MMFlood · disaster-news articles<br/>Mawiongrim slope sensors · Ratnapura gauge history"]
+    TR["Training and evaluation<br/>U-Nets · genetic-algorithm search<br/>XLM-R · LightGBM"]
     DS --> TR
   end
 
@@ -187,10 +193,12 @@ flowchart TB
     RC["Report classifier<br/>keyword rules + XLM-R"]
     RF["Radar flood model<br/>three U-Nets"]
     A10["A10 Data & Learning<br/>watches drift and metrics"]
+    FC["River forecast<br/>LightGBM, 1 to 12 h, with a range"]
   end
+  FC -. "advisory only, never an alarm" .-> CONSOLE
   RC -. "hazard scores for field reports" .-> A1
   RF -. "which roads are under water" .-> A2
-  TR -- "registered with data and metrics" --> RC & RF
+  TR -- "registered with data and metrics" --> RC & RF & FC
 
   subgraph CB["Control boundary"]
     PE["Policy engine"] --> GWY["Action Gateway"]
@@ -266,7 +274,7 @@ mission, and closing a major road. A missing or malformed detail counts as high-
 
 | Check | Result | Command |
 |---|---|---|
-| Automated tests | 1,212 pass | `pytest` |
+| Automated tests | 1,218 pass | `pytest` |
 | Red team: attempts to bypass the rules | 21 of 21 handled correctly | Practice drills → Test the safety rules |
 | Benchmark exercises (10 tasks × 3 seeds) | 30 of 30 pass | `python -m atlas.benchmark run --seeds 42,43,44` |
 | Proposal's routing results table | 24 of 24 numbers reproduced | `python -m eval.run_abc` |
@@ -284,7 +292,7 @@ field trial.
 
 ### Training datasets
 
-All four are public under CC BY 4.0. Each has a dataset card (`atlas/datasets/cards/`) with its
+The first four are public under CC BY 4.0; the gauge history is MIT. Each has a dataset card (`atlas/datasets/cards/`) with its
 origin, licence, coverage, label meaning, missing values and limits, and a split file
 (`data/splits/`) so no event, article or hour appears on two sides. Raw data and weights are kept
 outside git.
@@ -295,13 +303,14 @@ outside git.
 | [Disaster-news articles](https://ieee-dataport.org/documents/dataset-extract-event-location-and-impact-information-disaster-news-articles) | 7,692 news articles labelled with hazard type, plus which sentences give the location and the impact | Report classifier | By article, duplicates kept together; test is 770 articles |
 | [Mawiongrim landslide sensors](https://ieee-dataport.org/documents/real-time-landslide-dataset-mawiongrim-meghalaya-india) | One month of hourly rain, water level, inclinometer and tensiometer readings from one slope in Meghalaya | Sensor forecasting study | By time: 70% / 15% / 15% |
 | [AIFloodSense](https://ieee-dataport.org/documents/aifloodsense) | 470 aerial flood photos with flood masks, 64 countries | Carded and split only; no model trained on it yet | Re-split by flood name, because published test images shared events with training |
+| [Ratnapura gauge history](https://github.com/nuuuwan/lk_irrigation) | 9,022 Irrigation Department readings of the Kalu Ganga at Ratnapura, Nov 2025 to Dec 2026, with Open-Meteo hourly rain | River forecast | By time: 70% / 15% / 15%; test is 11 Oct to 6 Dec 2026 |
 
 ### Real-world data for replays and the map
 
 | Source | Used for |
 |---|---|
-| Irrigation Department river gauges | The Ditwah replay: Ratnapura peaked at 10.21 m on 28 Nov 2025 |
-| Open-Meteo (ERA5 reanalysis) | Hourly rain and soil moisture for the replays |
+| Irrigation Department river gauges | The Ditwah replay (Ratnapura peaked at 10.21 m on 28 Nov 2025) and live mode |
+| Open-Meteo | ERA5 reanalysis rain and soil moisture for the replays; forecast-model rain for live mode |
 | GDACS, IBTrACS, NOAA tsunami, USGS | Hazard history, and live earthquake reports |
 | Sentinel-1 (Planetary Computer), Copernicus GLO-30 elevation, JRC permanent water | Flood layers for Ratnapura during Ditwah ([study](docs/ratnapura-sentinel1.md)) |
 | OpenStreetMap | The road network the evacuation routes run on |
@@ -314,6 +323,7 @@ Every source and what we found when checking it: [data and hazards](docs/data-an
 |---|---|---|
 | **Radar flood** | Three U-Nets (two ResNet-34, one ResNet-50) averaged, inputs VV, VH, elevation and hydrography. Training settings explored with a genetic-algorithm search, scored on validation. No flood allowed on slopes over 10°. Probabilities calibrated by temperature scaling; threshold chosen on validation. | A2, on a radar scene: tells A4 which roads are under water |
 | **Report classifier** | XLM-R fine-tuned on the news articles for hazard type and for location and impact sentences, plus keyword rules. Per hazard, the hybrid keeps whichever rule scored best on validation (keywords, XLM-R, or keywords checked by XLM-R); sentences use XLM-R. | A1, on a field report: agreement raises its confidence a little |
+| **River forecast** | LightGBM quantile models (10%, 50%, 90%) for the change in level 1, 3, 6 and 12 hours ahead, from the gauge's recent levels and the last two days' rain. CPU only. | Live mode only: shown to the officer with its range. Feeds no agent and never raises or holds back an alarm ([details](docs/river-forecast.md)) |
 | **Sensor forecast** (study) | LightGBM against persistence, 1 to 6 hours ahead, on Mawiongrim. CPU only. | Not connected: the data has no landslide events ([study](docs/mawiongrim-forecast.md)) |
 
 Models enter through the [model registry](docs/model-registry.md): candidate, then shadow, then live
@@ -328,6 +338,7 @@ Every test set was scored once, after all choices were fixed on validation.
 | Radar flood | MMFlood, 34 unseen events | mean event F1 **0.340**, pixel F1 0.497, IoU 0.330, calibration error 1.9% | VV threshold: 0.215, 0.301, 0.177 |
 | Report reading (XLM-R) | 770 articles | location sentences F1 **0.948**, impact sentences F1 **0.988** | keyword rules: 0.648, 0.657 |
 | Hazard type | 770 articles | keyword rules macro-F1 **0.866**; XLM-R 0.667 | |
+| River forecast, 3 h / 6 h | Ratnapura, 11 Oct to 6 Dec 2026 | MAE **0.15 m** / **0.33 m**; the 80% range held the truth 67% of the time | persistence: 0.27 m / 0.48 m |
 | Sensor forecast, 6 h | Mawiongrim, last 15% of hours | LightGBM cuts RMSE by about 20% | persistence; persistence wins at 1 h |
 
 What these results do not show:
@@ -338,6 +349,9 @@ What these results do not show:
 - The news labels look machine-generated, so report scores measure agreement with the labelling
   rules. English only.
 - Mawiongrim is one month at one site, so the forecast is a study, not a warning.
+- The river forecast's range is too narrow (67%, not 80%), and it caught fewer than half of the
+  alert-level crossings 6 hours ahead. It is one station with one large flood, in training. The
+  console says so beside it.
 
 Full results and how to reproduce them: [evaluation](docs/evaluation.md).
 
@@ -410,14 +424,14 @@ tests/
 | Area | Built by | Read more |
 |---|---|---|
 | Field hardware, the LoRa link, sensor drivers and the bench replay | Hasindu Viduranga | [hardware](hardware/README.md), [LoRa](hardware/lora/README.md) |
-| Datasets and splits, the radar flood and report models, the Ratnapura radar study, the sensor forecasting study; the first console and map, data sources, control boundary, manager, integration and hosting | Dinuka Wickramasinghe | [evaluation](docs/evaluation.md), [Sentinel-1 at Ratnapura](docs/ratnapura-sentinel1.md), [Mawiongrim forecast](docs/mawiongrim-forecast.md), [control boundary](docs/control-boundary.md), [data and hazards](docs/data-and-hazards.md) |
+| Datasets and splits, the radar flood and report models, the Ratnapura radar study, the sensor forecasting study, live mode and the river forecast; the first console and map, data sources, control boundary, manager, integration and hosting | Dinuka Wickramasinghe | [evaluation](docs/evaluation.md), [Sentinel-1 at Ratnapura](docs/ratnapura-sentinel1.md), [Mawiongrim forecast](docs/mawiongrim-forecast.md), [river forecast](docs/river-forecast.md), [control boundary](docs/control-boundary.md), [data and hazards](docs/data-and-hazards.md) |
 | Platform, Sentinel, orchestration, intelligence, benchmarks; the console's information labels, map rework, console audit, and the data and model-review pages | Aeshan Rosa | [platform](docs/reasoning-integration.md), [orchestration](docs/orchestration.md), [intelligence](docs/intelligence.md), [benchmarks](docs/simulation-benchmark.md) |
 | Routing, shelters, logistics, ontology and knowledge graph; the model registry, connecting models to the agents, A10 Data & Learning, and evaluation | Sumudu Ratnayake | [routing](docs/routing-integration.md), [knowledge graph](docs/knowledge-graph.md), [model registry](docs/model-registry.md) |
 
 ## Hosting
 
-The demo runs on Hugging Face Spaces at <https://huggingface.co/spaces/Wicky2002/atlas>, from the same
-Docker image. To deploy your own copy, see [deploy/huggingface](deploy/huggingface/README.md). A
+The demo ran on Hugging Face Spaces at <https://huggingface.co/spaces/Wicky2002/atlas>, from the same
+Docker image. The Space is paused for now; run it locally with Docker as above. To deploy your own copy, see [deploy/huggingface](deploy/huggingface/README.md). A
 scheduled GitHub Actions workflow opens the Space every 6 hours so it does not go to sleep.
 
 ## Development
@@ -430,6 +444,18 @@ cd frontend && npm install && npm run build   # rebuilds the console into atlas/
 python -m atlas.manager.openapi               # after changing a manager endpoint (a test checks it)
 pip install -r training/requirements.txt      # training code (needs a GPU for the flood models)
 ```
+
+## Credits and AI use
+
+- Gauge data: [nuuuwan/lk_irrigation](https://github.com/nuuuwan/lk_irrigation) (MIT), a scrape of the
+  Irrigation Department's river-level dashboard. Weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
+  Roads: OpenStreetMap contributors (ODbL). Training datasets and their licences are listed above.
+- Open-source libraries we build on are listed in `requirements.txt`, `training/requirements.txt`, `training/reports/requirements.txt` and
+  `frontend/package.json`, among them FastAPI, LightGBM, PyTorch, Hugging Face Transformers (XLM-R) and
+  MapLibre GL.
+- AI coding assistants (Claude Code) helped write parts of the code, tests and documentation. Changes
+  went in through pull requests, and every result in this README comes from code in this repository
+  that anyone can rerun.
 
 ## Team
 

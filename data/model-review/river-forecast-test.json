@@ -1,0 +1,210 @@
+{
+  "model": "river_forecast",
+  "station": "Rathnapura",
+  "thresholds_m": {
+    "alert": 5.2,
+    "minor_flood": 7.5,
+    "major_flood": 9.5
+  },
+  "features": [
+    "level",
+    "rise_1h",
+    "rise_2h",
+    "rise_3h",
+    "rise_6h",
+    "rise_12h",
+    "rise_24h",
+    "rain_1h",
+    "rain_3h",
+    "rain_6h",
+    "rain_12h",
+    "rain_24h",
+    "rain_48h",
+    "rain_max_1h_24h"
+  ],
+  "horizons_h": [
+    1,
+    3,
+    6,
+    12
+  ],
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "params": {
+    "learning_rate": 0.03,
+    "num_leaves": 15,
+    "min_data_in_leaf": 40,
+    "feature_fraction": 0.9,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "verbose": -1,
+    "seed": 0
+  },
+  "trees_per_horizon": {
+    "1": 520,
+    "3": 408,
+    "6": 194,
+    "12": 82
+  },
+  "splits": {
+    "train": {
+      "from": "2025-11-23T05:38:55+00:00",
+      "to": "2026-08-16T02:39:26+00:00",
+      "rows": 6315,
+      "max_level_m": 10.21,
+      "min_level_m": 0.0
+    },
+    "val": {
+      "from": "2026-08-16T03:35:05+00:00",
+      "to": "2026-10-11T07:35:21+00:00",
+      "rows": 1353,
+      "max_level_m": 6.86,
+      "min_level_m": 0.66
+    },
+    "test": {
+      "from": "2026-10-11T08:41:18+00:00",
+      "to": "2026-12-06T07:45:33+00:00",
+      "rows": 1354,
+      "max_level_m": 8.68,
+      "min_level_m": 0.26
+    }
+  },
+  "rain_source": "Open-Meteo historical forecast API, hourly precipitation (best-match models)",
+  "gauge_source": "Irrigation Department via nuuuwan/lk_irrigation",
+  "validation": {
+    "1": {
+      "n": 1299,
+      "mae_model_m": 0.029,
+      "mae_persistence_m": 0.055,
+      "rmse_model_m": 0.08,
+      "rmse_persistence_m": 0.119,
+      "coverage_80": 0.721,
+      "n_moves_0_5m": 12,
+      "mae_model_on_moves_m": 0.62,
+      "mae_persistence_on_moves_m": 0.904,
+      "n_rises_0_5m": 11,
+      "rises_flagged_by_high_end": 8,
+      "alert_crossings": 2,
+      "alert_crossings_warned": 2,
+      "alert_warnings_false": 1
+    },
+    "3": {
+      "n": 1308,
+      "mae_model_m": 0.093,
+      "mae_persistence_m": 0.152,
+      "rmse_model_m": 0.227,
+      "rmse_persistence_m": 0.304,
+      "coverage_80": 0.722,
+      "n_moves_0_5m": 68,
+      "mae_model_on_moves_m": 0.655,
+      "mae_persistence_on_moves_m": 0.998,
+      "n_rises_0_5m": 57,
+      "rises_flagged_by_high_end": 41,
+      "alert_crossings": 6,
+      "alert_crossings_warned": 5,
+      "alert_warnings_false": 9
+    },
+    "6": {
+      "n": 1296,
+      "mae_model_m": 0.195,
+      "mae_persistence_m": 0.278,
+      "rmse_model_m": 0.436,
+      "rmse_persistence_m": 0.514,
+      "coverage_80": 0.762,
+      "n_moves_0_5m": 189,
+      "mae_model_on_moves_m": 0.676,
+      "mae_persistence_on_moves_m": 1.016,
+      "n_rises_0_5m": 109,
+      "rises_flagged_by_high_end": 84,
+      "alert_crossings": 12,
+      "alert_crossings_warned": 9,
+      "alert_warnings_false": 19
+    },
+    "12": {
+      "n": 1296,
+      "mae_model_m": 0.354,
+      "mae_persistence_m": 0.451,
+      "rmse_model_m": 0.695,
+      "rmse_persistence_m": 0.763,
+      "coverage_80": 0.812,
+      "n_moves_0_5m": 389,
+      "mae_model_on_moves_m": 0.811,
+      "mae_persistence_on_moves_m": 1.101,
+      "n_rises_0_5m": 173,
+      "rises_flagged_by_high_end": 118,
+      "alert_crossings": 25,
+      "alert_crossings_warned": 16,
+      "alert_warnings_false": 37
+    }
+  },
+  "test": {
+    "1": {
+      "n": 1316,
+      "mae_model_m": 0.048,
+      "mae_persistence_m": 0.099,
+      "rmse_model_m": 0.157,
+      "rmse_persistence_m": 0.197,
+      "coverage_80": 0.669,
+      "n_moves_0_5m": 28,
+      "mae_model_on_moves_m": 0.684,
+      "mae_persistence_on_moves_m": 0.937,
+      "n_rises_0_5m": 26,
+      "rises_flagged_by_high_end": 15,
+      "alert_crossings": 7,
+      "alert_crossings_warned": 6,
+      "alert_warnings_false": 7
+    },
+    "3": {
+      "n": 1322,
+      "mae_model_m": 0.152,
+      "mae_persistence_m": 0.266,
+      "rmse_model_m": 0.322,
+      "rmse_persistence_m": 0.421,
+      "coverage_80": 0.654,
+      "n_moves_0_5m": 147,
+      "mae_model_on_moves_m": 0.659,
+      "mae_persistence_on_moves_m": 0.972,
+      "n_rises_0_5m": 122,
+      "rises_flagged_by_high_end": 83,
+      "alert_crossings": 20,
+      "alert_crossings_warned": 16,
+      "alert_warnings_false": 22
+    },
+    "6": {
+      "n": 1317,
+      "mae_model_m": 0.33,
+      "mae_persistence_m": 0.479,
+      "rmse_model_m": 0.602,
+      "rmse_persistence_m": 0.689,
+      "coverage_80": 0.666,
+      "n_moves_0_5m": 460,
+      "mae_model_on_moves_m": 0.649,
+      "mae_persistence_on_moves_m": 0.963,
+      "n_rises_0_5m": 211,
+      "rises_flagged_by_high_end": 124,
+      "alert_crossings": 38,
+      "alert_crossings_warned": 17,
+      "alert_warnings_false": 34
+    },
+    "12": {
+      "n": 1307,
+      "mae_model_m": 0.607,
+      "mae_persistence_m": 0.736,
+      "rmse_model_m": 0.94,
+      "rmse_persistence_m": 0.975,
+      "coverage_80": 0.674,
+      "n_moves_0_5m": 739,
+      "mae_model_on_moves_m": 0.883,
+      "mae_persistence_on_moves_m": 1.14,
+      "n_rises_0_5m": 310,
+      "rises_flagged_by_high_end": 204,
+      "alert_crossings": 56,
+      "alert_crossings_warned": 15,
+      "alert_warnings_false": 77
+    }
+  }
+}

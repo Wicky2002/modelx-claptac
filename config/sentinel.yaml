@@ -19,3 +19,7 @@ conflict_water_cm: 8
 source_reliability: {}
 # Hypothetical verification model assumption, not evidence confidence.
 verification_success_probability: 0.7
+# Live feeds (atlas/ingest/live.py) report hourly, so a reading can be up to two hours old and still count.
+source_freshness_seconds:
+  "sensor:lk-irrigation/": 7200
+  "sensor:open-meteo/": 7200

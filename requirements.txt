@@ -7,6 +7,7 @@ pyyaml>=6.0
 networkx>=3.3
 numpy>=1.26
 scipy>=1.13
+lightgbm>=4.3  # the river-level forecast (atlas/learning/river_forecast.py)
 matplotlib>=3.8
 osmnx>=1.9
 

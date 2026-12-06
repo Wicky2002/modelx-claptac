@@ -37,6 +37,18 @@ class SentinelConfig(BaseModel):
     escalation_delta: float = Field(default=0.5, gt=0)
     conflict_water_cm: float = Field(default=8, gt=0)
     source_reliability: dict[str, float] = Field(default_factory=dict)
+    # Feeds that report hourly cannot meet the tabletop freshness limit. Keys are source prefixes
+    # (``sensor:lk-irrigation/``); the longest matching prefix wins, otherwise ``freshness_seconds``.
+    source_freshness_seconds: dict[str, int] = Field(default_factory=dict)
+
+    def freshness_for(self, source: str) -> int:
+        matches = [k for k in self.source_freshness_seconds if source.startswith(k)]
+        return (
+            self.source_freshness_seconds[max(matches, key=len)]
+            if matches
+            else self.freshness_seconds
+        )
+
     reasoning_enabled: bool = False
     verification_success_probability: float = Field(default=0.7, ge=0, le=1)
 
