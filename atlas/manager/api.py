@@ -21,7 +21,7 @@ from atlas.manager import audit, observer, rbac
 from atlas.manager.evaluation import runner
 from atlas.manager.evaluation.base import Mode
 from atlas.manager.experiments import run_experiment
-from atlas.manager.rbac import Principal, authz, requires
+from atlas.manager.rbac import Principal, requires
 from atlas.manager.registry import NotFound
 
 router = APIRouter(prefix="/am/v1", tags=["agent-manager"])
@@ -65,7 +65,7 @@ def store(request: Request):
 
 
 @router.get("/me")
-async def me(principal: Principal = Depends(authz(rbac.RUN_READ))):  # any signed-in role
+async def me(principal: Principal = Depends(rbac.signed_in)):  # every role, field officers too
     return {
         "name": principal.name,
         "role": principal.role,

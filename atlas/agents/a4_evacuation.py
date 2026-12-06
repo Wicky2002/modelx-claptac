@@ -12,6 +12,9 @@ Inputs
     RISK_UPDATE (from A2)            ``kind: "road_flood_evidence"``: roads a radar model saw under
                                      water. Only ever evidence of closure, and never overrides newer
                                      evidence about a road.
+    RISK_UPDATE (field report)       ``kind: "road_field_report"``: a field officer's photo of a
+                                     blocked or reopened road that a person confirmed
+                                     (atlas/ingest/field_reports.py). Strong, but still a report.
     TASK_ASSIGNED (from A3)          "plan routes from X to these destinations".
     COP                              `edge:<u>-<v>` / `belief_open` (this agent) and `edge:<u>-<v>` /
                                      `open` = False (A8's hard closures via close_major_route).
@@ -54,7 +57,13 @@ from atlas.tools.cognitive_map.beliefs import CognitiveMap
 from atlas.tools.cognitive_map.cop_bridge import RoutingConfig, load_map, minutes
 from atlas.tools.cognitive_map.routing import alternatives
 from atlas.tools.reference import Shelter
-from atlas.tools.sensor_map import SLOPE_ATTRIBUTES, SensorMap, road_reports, slope_reports
+from atlas.tools.sensor_map import (
+    MAX_REPORT_RELIABILITY,
+    SLOPE_ATTRIBUTES,
+    SensorMap,
+    road_reports,
+    slope_reports,
+)
 
 log = logging.getLogger(__name__)
 
@@ -111,8 +120,13 @@ class Evacuation(Agent):
             return self._on_observation(event)
         if event.type is EventType.TASK_ASSIGNED:
             return self._on_task(event)
-        if event.type is EventType.RISK_UPDATE and event.payload.get("kind") == "road_flood_evidence":
+        if (
+            event.type is EventType.RISK_UPDATE
+            and event.payload.get("kind") == "road_flood_evidence"
+        ):
             return self._on_radar(event)
+        if event.type is EventType.RISK_UPDATE and event.payload.get("kind") == "road_field_report":
+            return self._on_field_report(event)
         return []
 
     def _event(self, parent: Event, kind: EventType, payload: dict, now: datetime) -> Event:
@@ -207,6 +221,52 @@ class Evacuation(Agent):
                 "value": None,
                 "observation_id": p.get("scene_id"),
                 "evidence_ids": list(p.get("evidence_ids", [])),
+            },
+        )
+
+    def _on_field_report(self, event: Event) -> list[Event]:
+        """A field officer's road report that a person confirmed (atlas/ingest/field_reports.py).
+
+        It is a report like any other, from someone who stood at the road, so it moves the belief
+        strongly but through the same update as a sensor; a later report can still move it back.
+        """
+        p = event.payload
+        if p.get("area_id") not in self.areas:
+            return []
+        now = self.clock()
+        try:
+            datetime.fromisoformat(p["observed_at"])  # must be a time
+            roads = list(p["roads"])
+            reported_open = 1.0 if p["open"] else 0.0
+            reliability = min(float(p["reliability"]), MAX_REPORT_RELIABILITY)
+        except (KeyError, TypeError, ValueError):
+            log.warning("A4 ignoring malformed field report %s", event.id)
+            return []
+        cmap, _ = self._load_map(self.cop.snapshot(now=now), now)
+        cmap.mark_persisted()
+        before = {(u, v): d["belief_open"] for u, v, d in cmap.map.edges(data=True)}
+        # It counts from when a person confirmed it, not when the photo was taken: the reviewer has
+        # seen the photo after any reading that arrived in between.
+        step = minutes(now)
+        for edge_id in roads:
+            edge = self._index.get(edge_id)
+            if edge is not None and cmap.map[edge[0]][edge[1]]["last_updated"] <= step:
+                cmap.update_from_report(*edge, reported_open, step, reliability)
+        evidence = list(p.get("evidence_ids", [])) + [f"field_report:{p.get('report_id')}"]
+        return self._commit(
+            event,
+            cmap,
+            before,
+            evidence,
+            now,
+            now,
+            {
+                "area_id": p["area_id"],
+                "level_cm": None,
+                "attribute": "field_report",
+                "value": None,
+                "observation_id": p.get("report_id"),
+                "evidence_ids": evidence,
             },
         )
 

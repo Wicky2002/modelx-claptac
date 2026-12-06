@@ -38,6 +38,11 @@ APPROVAL_READ, APPROVAL_DECIDE = "approval:read", "approval:decide"
 MISSION_READ, MISSION_UPDATE, ALERT_READ = "mission:read", "mission:update", "alert:read"
 SCENARIO_READ, SCENARIO_RUN = "scenario:read", "scenario:run"
 REDTEAM_RUN, WHATIF_RUN, INJECT_CREATE = "redteam:run", "whatif:run", "inject:create"
+FIELD_REPORT_READ, FIELD_REPORT_CREATE, FIELD_REPORT_VERIFY = (
+    "fieldreport:read",
+    "fieldreport:create",
+    "fieldreport:verify",
+)
 AUDIT_READ, GUARDRAIL_READ, LEDGER_READ, SETTINGS_READ = (
     "audit:read",
     "guardrail:read",
@@ -57,8 +62,11 @@ READS = {
     GUARDRAIL_READ,
     LEDGER_READ,
     SETTINGS_READ,
+    FIELD_REPORT_READ,
 }
 ALL = READS | {
+    FIELD_REPORT_CREATE,
+    FIELD_REPORT_VERIFY,
     LLM_CONFIGURE,
     AGENT_SUSPEND,
     AGENT_RESUME,
@@ -104,6 +112,19 @@ ROLES: dict[str, frozenset[str]] = {
         READS | {AGENT_SUSPEND, AGENT_RESUME, AUDIT_READ, TRACE_EXPORT, MONITOR_MANAGE}
     ),
     "viewer": frozenset(READS - {SETTINGS_READ}),
+    # The four people the console is shaped for. Each sees its own view (frontend/src/roles.ts).
+    # District officer: follows the whole district, approves alerts, confirms field reports.
+    "district_officer": frozenset(
+        READS | {APPROVAL_DECIDE, MISSION_UPDATE, FIELD_REPORT_VERIFY, SCENARIO_RUN, AUDIT_READ}
+    ),
+    # Evacuation lead: sends teams, records what they report, confirms road reports from the field.
+    "evacuation_lead": frozenset(READS | {MISSION_UPDATE, FIELD_REPORT_VERIFY}),
+    # Report reader: reads the situation as a briefing; changes nothing.
+    "report_reader": frozenset(READS - {SETTINGS_READ}),
+    # Field officer: sends photos and reports from a phone; sees alerts, missions and their own reports.
+    "field_officer": frozenset(
+        {ALERT_READ, MISSION_READ, FIELD_REPORT_READ, FIELD_REPORT_CREATE, SCENARIO_READ}
+    ),
 }
 ROLES["commander"] = frozenset(ROLES["commander"] | {AUDIT_READ})
 
@@ -195,6 +216,21 @@ def authz(permission: str) -> Callable:
 
     check.atlas_permission = permission  # type: ignore[attr-defined]
     return check
+
+
+def signed_in(
+    request: Request,
+    authorization: str | None = Header(default=None),
+    x_operator_token: str | None = Header(default=None),
+) -> Principal:
+    """Anyone with a valid token, whatever their role: for "who am I", which every role may ask."""
+    _, strict, configured = _configured()
+    if not configured or authorization or x_operator_token or strict:
+        principal = identify(request, authorization, x_operator_token)
+        if principal is None:
+            raise HTTPException(401, "a valid token is required")
+        return principal
+    return Principal("anonymous", "viewer")
 
 
 def requires(permission: str) -> list:

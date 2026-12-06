@@ -85,7 +85,7 @@ To see the role-based access at work instead, put these demo codes in `.env` (th
 `.env.example`), restart with `docker compose up`, and use **sign in** at the bottom of the menu:
 
 ```bash
-ATLAS_TOKENS=[{"token":"admin-demo","name":"Demo Admin","role":"admin"},{"token":"commander-demo","name":"Demo Commander","role":"commander"},{"token":"developer-demo","name":"Demo Developer","role":"developer"},{"token":"viewer-demo","name":"Demo Viewer","role":"viewer"}]
+ATLAS_TOKENS=[{"token":"admin-demo","name":"Demo Admin","role":"admin"},{"token":"commander-demo","name":"Demo Commander","role":"commander"},{"token":"developer-demo","name":"Demo Developer","role":"developer"},{"token":"viewer-demo","name":"Demo Viewer","role":"viewer"},{"token":"officer-demo","name":"Demo District Officer","role":"district_officer"},{"token":"evac-demo","name":"Demo Evacuation Lead","role":"evacuation_lead"},{"token":"reader-demo","name":"Demo Report Reader","role":"report_reader"},{"token":"field-demo","name":"Demo Field Officer","role":"field_officer"}]
 ```
 
 | Access code | Role | Can |
@@ -94,6 +94,10 @@ ATLAS_TOKENS=[{"token":"admin-demo","name":"Demo Admin","role":"admin"},{"token"
 | `commander-demo` | Incident Commander | approve or reject decisions, update missions, pause agents, run drills, read the audit log |
 | `developer-demo` | Developer | drills, red team, what-if, evaluations, experiments |
 | `viewer-demo` | Viewer | look at everything, change nothing |
+| `officer-demo` | District officer | the district at a glance; decide approvals, update missions, confirm field reports, run drills |
+| `evac-demo` | Evacuation lead | the operations board: people, shelters, teams, missions; confirm road reports |
+| `reader-demo` | Report reader | a read-only briefing to read and print |
+| `field-demo` | Field officer | the phone page: photograph a blocked road and send it |
 
 These are demo values for evaluation, not secrets; use your own codes for anything real.
 
@@ -115,7 +119,33 @@ uvicorn atlas.api.main:app            # then open http://127.0.0.1:8000/
 
 ## The console
 
-The console has two parts. The first is for the people running the response and is written in
+### A different view for each person
+
+Each access code has a role, and each role gets its own view of the same system. The map is the
+same for everyone.
+
+| Role | View | What they see |
+|---|---|---|
+| **District officer** | Situation (light) | The district at a glance in pictures: the river against its danger levels, how far the response has got, people moved, shelters filling, risk by area, teams and roads, and what is waiting for their decision. Also decisions, field reports, alerts, incidents and Ask ATLAS. |
+| **Evacuation lead** | Operations (dark) | Who is moving where: people, shelters and teams, a board of missions by stage, and the road reports sent from the field. |
+| **Report reader** | Briefing (read only) | The situation as one document to read top to bottom, print or save as PDF. |
+| **Field officer** | Phone | Four steps: what they saw, a photo, where it is (phone location or the demo spot) and a note. Their own reports and what happened to them. |
+| Admin and the original roles | Full console | Every page, as below. |
+
+In open demo mode there are no codes, so a **View as** menu at the bottom of the side menu switches
+between these views. It changes only what is shown, not what anyone may do.
+
+**Road reports from the field.** A field officer photographs a blocked road on their phone and sends it.
+ATLAS shrinks the photo and strips its metadata, places the report on the nearest road on its map and
+checks it against the river data. Nothing changes until a district officer or evacuation lead looks at
+the photo and confirms it, with their name recorded. A confirmed report closes that road for the
+evacuation agent, so routes go around it and the map shows it closed. A rejected one changes nothing.
+Every step goes to the audit ledger. See [field reports](docs/field-reports.md). On a phone, reading the
+location needs an https address (for example a Cloudflare quick tunnel); without it, use the demo location.
+
+### Pages
+
+The full console has two parts. The first is for the people running the response and is written in
 plain language. The second is for the people building and checking the system.
 
 **Operations** (what a district officer uses)
@@ -126,6 +156,7 @@ plain language. The second is for the people building and checking the system.
 | **Incidents** | Each incident's assessment: who is at risk, what has been planned, and the gaps still open in the response. |
 | **Map** | A live 3D view of the area: streets or satellite, hills in 3D, live rain radar, roads coloured by how likely they are to be passable, evacuation routes, shelters, teams and sensors. Click anything to follow it. A guided tour flies through the situation, and a fly-along follows an evacuation route. |
 | **Decisions** | Actions ATLAS will not take without a person: what it wants to do, why, and why it needs you. Approve or reject; your name is recorded. |
+| **Field reports** | Photos of blocked roads sent by field officers, placed on the road map with ATLAS's checks. Confirm or reject; a confirmed one closes the road for routing. |
 | **Alerts & reports** | Public alerts that went out (Sinhala, Tamil, English, and a standard CAP file for warning systems) and the situation reports for the operations room. |
 | **Teams & missions** | Work sent to rescue teams and vehicles, with buttons to record what a team reports by radio. |
 | **Ask ATLAS** | Questions in plain words. Answers come only from what the system has recorded; anything it cannot back up is struck out. |
@@ -268,13 +299,13 @@ mission, and closing a major road. A missing or malformed detail counts as high-
 | **Public alerts** | CAP 1.2 alerts from fixed, checked phrasing in Sinhala, Tamil and English. | `atlas/agents/a9_comms.py` |
 | **Observability** | Every incident is a trace (OpenTelemetry model, OTLP export); an event timeline; eighteen automatic evaluators, with the safety-critical ones gating CI. | [manager API](docs/manager_openapi.json) |
 | **Testing tools** | A red-team suite (21 attempts to break the rules), what-if replays, ten seeded benchmark exercises, and the A/B/C routing evaluation. | [benchmarks](docs/simulation-benchmark.md) |
-| **Access and audit** | Named permissions per route; roles admin, commander, developer, ai_lead, platform_engineer, viewer; every change is audited automatically, never with a secret. | `.env.example` |
+| **Access and audit** | Named permissions per route; roles admin, commander, developer, ai_lead, platform_engineer, viewer, district_officer, evacuation_lead, report_reader, field_officer, each with its own view; every change is audited automatically, never with a secret. | `.env.example` |
 
 ### Results we can reproduce
 
 | Check | Result | Command |
 |---|---|---|
-| Automated tests | 1,218 pass | `pytest` |
+| Automated tests | 1,225 pass | `pytest` |
 | Red team: attempts to bypass the rules | 21 of 21 handled correctly | Practice drills → Test the safety rules |
 | Benchmark exercises (10 tasks × 3 seeds) | 30 of 30 pass | `python -m atlas.benchmark run --seeds 42,43,44` |
 | Proposal's routing results table | 24 of 24 numbers reproduced | `python -m eval.run_abc` |
