@@ -40,6 +40,7 @@ DEFAULT_AREA = "ratnapura-demo-river"
 HISTORY_HOURS = 72
 GAUGE_STALE_AFTER_S = 2 * 3600  # the department publishes about hourly
 RAIN_NODE = "open-meteo/forecast-api"
+LIVE_SUFFIX = "-live"  # live gauge nodes: lk-irrigation/<station>-live
 
 Forecaster = Callable[[list[tuple[datetime, float]], list[tuple[datetime, float]], datetime], dict]
 
@@ -207,13 +208,15 @@ class LiveFeed:
                 readings.append(
                     (
                         SensorReading(
-                            node_id=f"lk-irrigation/{slug(station.name)}",
+                            # its own node, so a replay of the same gauge (lk-irrigation/<station>)
+                            # never mixes its readings into the live history
+                            node_id=f"lk-irrigation/{slug(station.name)}{LIVE_SUFFIX}",
                             sensor_id="water-level",
                             type="water_level",
                             value=to_sensor_cm(level),
                             unit="cm",
                             timestamp=when,
-                            measurement_id=f"lkirr-{slug(station.name)}-{int(when.timestamp())}",
+                            measurement_id=f"lkirr-live-{slug(station.name)}-{int(when.timestamp())}",
                             location=location,
                         ),
                         "observation",

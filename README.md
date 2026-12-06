@@ -305,7 +305,7 @@ mission, and closing a major road. A missing or malformed detail counts as high-
 
 | Check | Result | Command |
 |---|---|---|
-| Automated tests | 1,225 pass | `pytest` |
+| Automated tests | 1,226 pass | `pytest` |
 | Red team: attempts to bypass the rules | 21 of 21 handled correctly | Practice drills → Test the safety rules |
 | Benchmark exercises (10 tasks × 3 seeds) | 30 of 30 pass | `python -m atlas.benchmark run --seeds 42,43,44` |
 | Proposal's routing results table | 24 of 24 numbers reproduced | `python -m eval.run_abc` |

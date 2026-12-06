@@ -105,6 +105,20 @@ async def test_a_failed_source_keeps_its_last_value_and_says_so(live_runtime):
     assert status["gauge"]["level_m"] == 3.45  # the last good reading, with its own time
 
 
+async def test_the_live_gauge_has_its_own_node_so_a_replay_never_mixes_in(live_runtime):
+    from atlas.dashboard.panel import sensor_panel
+    from atlas.system import attach_all
+
+    attach_all(live_runtime)
+    await live_runtime.start()
+    feed = LiveFeed(live_runtime, gauge=Gauge(hourly()), weather=Weather(), now=lambda: NOW)
+    await feed.poll_once()
+    gauges = [s["node_id"] for s in sensor_panel(live_runtime) if s["sensor_type"] == "water_level"]
+    # a replay of the same gauge uses lk-irrigation/rathnapura (atlas/datasets/lk_irrigation.py)
+    assert gauges == ["lk-irrigation/rathnapura-live"]
+    await live_runtime.close()
+
+
 def test_freshness_is_per_source():
     cfg = SentinelConfig(source_freshness_seconds={"sensor:lk-irrigation/": 7200})
     assert cfg.freshness_for("sensor:lk-irrigation/rathnapura") == 7200

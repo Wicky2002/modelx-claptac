@@ -86,6 +86,10 @@ readings through A1 as ordinary sensor readings, each once, and runs the river f
   If a source fails, the last good value stays on screen with its own time and the error.
 - **Rain is a model estimate**, labelled as such; the next 24 hours are a forecast and never reach A1.
 - Live mode and a replay cannot run at once (409), so the two never mix in the picture.
+- **Separate sensor names.** Live readings come from `lk-irrigation/rathnapura-live` and
+  `open-meteo/forecast-api`; a replay uses `lk-irrigation/rathnapura` and `open-meteo/era5`. A gauge's
+  history therefore never mixes a 2025 replay with today's readings, and the console labels each one
+  "live" or "replay".
 
 ### Assumptions to state when presenting
 - River metres become the Sentinel's tabletop centimetres at 0.20 m per cm (`sensor_map.yaml`): the
