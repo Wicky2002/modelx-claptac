@@ -15,8 +15,8 @@ test("replay stays marked across map, evidence and navigation", async ({ page, r
     return map.routes.some((route: { destination: string | null }) => route.destination === "Shelter 01");
   }, { timeout: 30000 }).toBe(true);
   await page.goto("/manager/#/map");
-  await expect(page.getByText("REPLAY / TRAINING", { exact: true })).toBeVisible();
-  await expect(page.getByText("SIMULATED CLOCK", { exact: true })).toBeVisible();
+  await expect(page.getByText("Replay · training", { exact: true })).toBeVisible();
+  await expect(page.getByText("Simulated clock", { exact: true })).toBeVisible();
   await page.getByRole("textbox", { name: "Search the map" }).fill("Shelter 01");
   await expect(page.locator(".search-results .asset-row").first().locator(".asset-text b")).toHaveText("Shelter 01");
   await page.getByRole("textbox", { name: "Search the map" }).press("Enter");

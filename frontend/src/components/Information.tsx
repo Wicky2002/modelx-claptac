@@ -37,8 +37,8 @@ export function ReplayBanner() {
   const clock = data.simulated_at ? new Date(data.simulated_at).toISOString().replace("T", " ").slice(0, 19) + " UTC"
     : `T+${String(Math.floor(elapsed / 3600)).padStart(2, "0")}:${String(Math.floor(elapsed / 60) % 60).padStart(2, "0")}:${String(elapsed % 60).padStart(2, "0")}`;
   return <div className="replay-banner" role="status">
-    <div><strong>REPLAY / TRAINING</strong><span>{data.title ?? data.scenario} · {data.state}</span></div>
-    <div className="replay-clock"><small>SIMULATED CLOCK{error ? " · CONNECTION LOST" : ""}</small><b>{clock}</b></div>
+    <div><strong>Replay · training</strong><span>{data.title ?? data.scenario} · {data.state}</span></div>
+    <div className="replay-clock"><small>Simulated clock{error ? " · connection lost" : ""}</small><b>{clock}</b></div>
     <span className="replay-disclaimer">Contains rehearsal data. Do not use as a live emergency picture.</span>
   </div>;
 }
