@@ -3,7 +3,7 @@
 A model that says how the river is likely to move over the next 1, 3, 6 and 12 hours, with a range.
 It is shown in live mode next to the measured level. **It is advisory only.** It feeds no agent, and it
 never raises or holds back an alarm: A1's rules on the measured level decide that. It is registered in
-Model review as a `candidate` (`river_forecast`, version `river-forecast-20261206`).
+Model review as a `candidate` (`river_forecast`, version `river-forecast-20261211`; version 2, below).
 
 | | |
 |---|---|
@@ -88,6 +88,72 @@ Validation (16 Aug to 11 Oct 2026, peak 6.86 m) told the same story: 6 h MAE 0.1
 - Rain is a weather-model estimate at one point, not basin rainfall or a rain gauge. Upstream gauges
   (for example on the Kalu Ganga above Ratnapura) are not used yet.
 - The gauge data are a scrape of the department's dashboard and were not cleaned.
+
+## Version 2 (11 Dec 2026): calibrated range, tested on days it had never seen
+
+Version 1's test said two things needed work: the 80% range held the truth only 67% of the time, and rain
+was read at one point rather than over the catchment. Version 2 tried a fix for each, chose on validation
+only, and was then scored once on gauge readings that did not exist when it was designed.
+Code: `training/rivers/improve.py`. Reports: `data/model-review/river-forecast-v2-selection.json`
+(choosing) and `data/model-review/river-forecast-v2.json` (fit and fresh test).
+
+**1. Catchment rain: tried, not used.** We added the mean rain over four points in the catchment above
+the gauge (Sri Pada, the upper Kuru Ganga, Gilimale, the Denawaka Ganga; `BASIN_POINTS`). On validation
+it changed nothing that matters:
+
+| Horizon | MAE, gauge-point rain | MAE, plus catchment rain | 80% range held, point | held, plus catchment |
+|---|---|---|---|---|
+| 1 h | 0.029 m | 0.029 m | 71% | 73% |
+| 3 h | 0.093 m | 0.093 m | 71% | 73% |
+| 6 h | 0.194 m | 0.194 m | 74% | 79% |
+| 12 h | 0.357 m | 0.357 m | 81% | 83% |
+
+The weather model's grid is coarse enough that the four points and the gauge share most of their rain, so
+the extra features carry little new information. Version 2 keeps the 14 original features. The code for
+catchment rain stays (`build_features(..., basin_rain=...)`) so a finer rain product can be tried later.
+
+**2. A range that is calibrated, not assumed.** Split-conformal calibration (conformalised quantile
+regression) measures, on data the model was not trained on, how far outside its range the truth falls, and
+widens the range by that much. Checked by calibrating on the first half of validation and measuring on the
+second half:
+
+| Horizon | Range held, raw | Fixed widening (metres) | Scaled widening (share of the range) |
+|---|---|---|---|
+| 1 h | 68% | 72% | 74% |
+| 3 h | 67% | 72% | 73% |
+| 6 h | 72% | 74% | 75% |
+| 12 h | 76% | 72% | 68% |
+
+Scaled widening helped most at 1 to 6 hours and was chosen, with one rule: it may widen the range, never
+narrow it. Neither reached 80% here, because the river behaved differently in the two halves; calibrating
+on a short, quiet window is the weak point. The shipped model is therefore calibrated on the longer, more
+varied 11 Oct to 6 Dec months (version 1's test months, used here only for calibration and not reported as
+a test again): 1 h ×0.18, 3 h ×0.22, 6 h ×0.15, 12 h ×0.15.
+
+**Fitting.** Retrained on train + validation (23 Nov 2025 to 11 Oct 2026), trees per horizon fixed in
+selection. Version `river-forecast-20261211`.
+
+**Fresh test, scored once.** 123 gauge readings from 6 Dec 07:46 to 11 Dec 07:36 UTC, which
+neither version had seen. The river rose from 1.46 m to 2.93 m and fell back; it did not reach the alert
+level, so this test says nothing about floods.
+
+| Horizon | Forecasts | MAE version 2 | MAE version 1 | MAE persistence | v2 range held | v2 without widening | v1 range held |
+|---|---|---|---|---|---|---|---|
+| 1 h | 120 | 0.022 m | 0.022 m | 0.044 m | 88% | 81% | 85% |
+| 3 h | 118 | 0.067 m | 0.063 m | 0.125 m | 92% | 84% | 86% |
+| 6 h | 115 | 0.134 m | 0.125 m | 0.221 m | 96% | 92% | 88% |
+| 12 h | 110 | 0.198 m | 0.207 m | 0.297 m | 98% | 91% | 92% |
+
+What this shows and does not show:
+
+- Both versions beat "no change" on days they had never seen, by about half at 1 to 3 hours and by about
+  40% at 6 hours, the same as on version 1's test months. The forecast's skill held up after training.
+- Version 2 is not more accurate than version 1; the extra months of training did not change the middle
+  estimate much (it is slightly worse at 3 and 6 hours, slightly better at 12).
+- The range now errs wide: on these days it held the truth 88 to 98% of the time against the 80% it
+  claims, because it was calibrated on months with bigger moves. For warning an officer, wide is the safer
+  error; the console says it errs wide.
+- Five days, one moderate rise, no flood. Calibration under a flood the size of Ditwah is still untested.
 
 ## Live use
 

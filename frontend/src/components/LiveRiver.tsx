@@ -100,7 +100,10 @@ export function LiveRiver({ compact = false }: { compact?: boolean }) {
   };
   const g = s?.gauge, stage = g?.stage ? STAGE[g.stage] : null;
   const sentence = forecastSentence(s?.forecast);
-  const cov = s?.forecast?.model?.test?.test_coverage_80_6h;
+  // Version 2 reports coverage on days after training (fresh_*); version 1 on its test months.
+  const test = s?.forecast?.model?.test;
+  const fresh = typeof test?.fresh_coverage_80_6h === "number";
+  const cov = fresh ? test?.fresh_coverage_80_6h : test?.test_coverage_80_6h;
   const coverage = typeof cov === "number" ? Math.round(cov * 100) : null;
 
   return (
@@ -141,7 +144,9 @@ export function LiveRiver({ compact = false }: { compact?: boolean }) {
               {sentence
                 ? <>
                     <div className={`banner ${sentence.tone}`} style={{ margin: 0 }}><b>Forecast:</b> {sentence.text}</div>
-                    {coverage != null && <p className="sm muted" style={{ margin: "6px 0 0" }}>On held-out months the shaded range held the real level {coverage}% of the time, so treat it as narrower than it looks.</p>}
+                    {coverage != null && <p className="sm muted" style={{ margin: "6px 0 0" }}>{fresh
+                      ? `On the days after it was trained, the shaded 80% range held the real 6-hour level ${coverage}% of the time; it is set to err wide.`
+                      : `On held-out months the shaded range held the real level ${coverage}% of the time, so treat it as narrower than it looks.`}</p>}
                   </>
                 : <p className="muted sm">No forecast: {s?.forecast?.reason ?? "not available"}.</p>}
             </div>

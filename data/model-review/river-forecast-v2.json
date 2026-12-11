@@ -1,0 +1,218 @@
+{
+  "model": "river_forecast",
+  "version": "river-forecast-20261211",
+  "station": "Rathnapura",
+  "features": [
+    "level",
+    "rise_1h",
+    "rise_2h",
+    "rise_3h",
+    "rise_6h",
+    "rise_12h",
+    "rise_24h",
+    "rain_1h",
+    "rain_3h",
+    "rain_6h",
+    "rain_12h",
+    "rain_24h",
+    "rain_48h",
+    "rain_max_1h_24h"
+  ],
+  "basin_points": [
+    [
+      6.81,
+      80.5
+    ],
+    [
+      6.8,
+      80.4
+    ],
+    [
+      6.76,
+      80.46
+    ],
+    [
+      6.66,
+      80.5
+    ]
+  ],
+  "trees_per_horizon": {
+    "1": 525,
+    "3": 602,
+    "6": 228,
+    "12": 82
+  },
+  "trained_on": "23 Nov 2025 to 11 Oct 2026",
+  "conformal_scaled_factor": {
+    "1": 0.177,
+    "3": 0.216,
+    "6": 0.154,
+    "12": 0.149
+  },
+  "conformal_calibrated_on": "11 Oct 2026 to 06 Dec 2026 (1361 readings)",
+  "fresh_test": {
+    "from": "2026-12-06T07:46:00+00:00",
+    "to": "2026-12-11T07:35:59+00:00",
+    "readings": 123,
+    "level_range_m": [
+      1.46,
+      2.93
+    ],
+    "v2": {
+      "1": {
+        "n": 120,
+        "mae_model_m": 0.022,
+        "mae_persistence_m": 0.044,
+        "coverage_80": 0.883,
+        "mean_range_width_m": 0.092,
+        "n_moves_0_5m": 0,
+        "alert_crossings": 0,
+        "alert_crossings_warned": 0,
+        "alert_warnings_false": 0
+      },
+      "3": {
+        "n": 118,
+        "mae_model_m": 0.067,
+        "mae_persistence_m": 0.125,
+        "coverage_80": 0.924,
+        "mean_range_width_m": 0.395,
+        "n_moves_0_5m": 6,
+        "mae_model_on_moves_m": 0.295,
+        "mae_persistence_on_moves_m": 0.607,
+        "alert_crossings": 0,
+        "alert_crossings_warned": 0,
+        "alert_warnings_false": 0
+      },
+      "6": {
+        "n": 115,
+        "mae_model_m": 0.134,
+        "mae_persistence_m": 0.221,
+        "coverage_80": 0.957,
+        "mean_range_width_m": 0.941,
+        "n_moves_0_5m": 13,
+        "mae_model_on_moves_m": 0.426,
+        "mae_persistence_on_moves_m": 0.757,
+        "alert_crossings": 0,
+        "alert_crossings_warned": 0,
+        "alert_warnings_false": 0
+      },
+      "12": {
+        "n": 110,
+        "mae_model_m": 0.198,
+        "mae_persistence_m": 0.297,
+        "coverage_80": 0.982,
+        "mean_range_width_m": 1.756,
+        "n_moves_0_5m": 20,
+        "mae_model_on_moves_m": 0.503,
+        "mae_persistence_on_moves_m": 0.742,
+        "alert_crossings": 0,
+        "alert_crossings_warned": 0,
+        "alert_warnings_false": 5
+      }
+    },
+    "v2_without_widening": {
+      "1": {
+        "n": 120,
+        "mae_model_m": 0.022,
+        "mae_persistence_m": 0.044,
+        "coverage_80": 0.808,
+        "mean_range_width_m": 0.068,
+        "n_moves_0_5m": 0,
+        "alert_crossings": 0,
+        "alert_crossings_warned": 0,
+        "alert_warnings_false": 0
+      },
+      "3": {
+        "n": 118,
+        "mae_model_m": 0.067,
+        "mae_persistence_m": 0.125,
+        "coverage_80": 0.839,
+        "mean_range_width_m": 0.276,
+        "n_moves_0_5m": 6,
+        "mae_model_on_moves_m": 0.295,
+        "mae_persistence_on_moves_m": 0.607,
+        "alert_crossings": 0,
+        "alert_crossings_warned": 0,
+        "alert_warnings_false": 0
+      },
+      "6": {
+        "n": 115,
+        "mae_model_m": 0.134,
+        "mae_persistence_m": 0.221,
+        "coverage_80": 0.922,
+        "mean_range_width_m": 0.72,
+        "n_moves_0_5m": 13,
+        "mae_model_on_moves_m": 0.426,
+        "mae_persistence_on_moves_m": 0.757,
+        "alert_crossings": 0,
+        "alert_crossings_warned": 0,
+        "alert_warnings_false": 0
+      },
+      "12": {
+        "n": 110,
+        "mae_model_m": 0.198,
+        "mae_persistence_m": 0.297,
+        "coverage_80": 0.909,
+        "mean_range_width_m": 1.353,
+        "n_moves_0_5m": 20,
+        "mae_model_on_moves_m": 0.503,
+        "mae_persistence_on_moves_m": 0.742,
+        "alert_crossings": 0,
+        "alert_crossings_warned": 0,
+        "alert_warnings_false": 1
+      }
+    },
+    "v1_as_shipped": {
+      "1": {
+        "n": 120,
+        "mae_model_m": 0.022,
+        "mae_persistence_m": 0.044,
+        "coverage_80": 0.85,
+        "mean_range_width_m": 0.073,
+        "n_moves_0_5m": 0,
+        "alert_crossings": 0,
+        "alert_crossings_warned": 0,
+        "alert_warnings_false": 0
+      },
+      "3": {
+        "n": 118,
+        "mae_model_m": 0.063,
+        "mae_persistence_m": 0.125,
+        "coverage_80": 0.856,
+        "mean_range_width_m": 0.279,
+        "n_moves_0_5m": 6,
+        "mae_model_on_moves_m": 0.283,
+        "mae_persistence_on_moves_m": 0.607,
+        "alert_crossings": 0,
+        "alert_crossings_warned": 0,
+        "alert_warnings_false": 0
+      },
+      "6": {
+        "n": 115,
+        "mae_model_m": 0.125,
+        "mae_persistence_m": 0.221,
+        "coverage_80": 0.878,
+        "mean_range_width_m": 0.65,
+        "n_moves_0_5m": 13,
+        "mae_model_on_moves_m": 0.433,
+        "mae_persistence_on_moves_m": 0.757,
+        "alert_crossings": 0,
+        "alert_crossings_warned": 0,
+        "alert_warnings_false": 0
+      },
+      "12": {
+        "n": 110,
+        "mae_model_m": 0.207,
+        "mae_persistence_m": 0.297,
+        "coverage_80": 0.918,
+        "mean_range_width_m": 1.289,
+        "n_moves_0_5m": 20,
+        "mae_model_on_moves_m": 0.56,
+        "mae_persistence_on_moves_m": 0.742,
+        "alert_crossings": 0,
+        "alert_crossings_warned": 0,
+        "alert_warnings_false": 2
+      }
+    }
+  }
+}
