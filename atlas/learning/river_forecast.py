@@ -30,6 +30,7 @@ LAGS = (1, 2, 3, 6, 12, 24)
 RAIN_WINDOWS = (1, 3, 6, 12, 24, 48)
 MATCH_TOLERANCE = timedelta(minutes=45)  # a reading counts for an hour if this close to it
 MAX_INPUT_AGE = timedelta(hours=3)  # refuse to forecast from older gauge data
+MIN_WIDTH = 0.02  # metres; the narrowest range the conformal widening scales from
 
 FEATURES = (
     ["level"]
@@ -37,6 +38,16 @@ FEATURES = (
     + [f"rain_{h}h" for h in RAIN_WINDOWS]
     + ["rain_max_1h_24h"]
 )
+
+# The catchment above the gauge: the Peak Wilderness and Sri Pada, where the Kalu Ganga rises, and the
+# tributaries joining above Ratnapura. Version 2 adds the mean rain over these points (lat, lon).
+BASIN_POINTS = (
+    (6.81, 80.50),  # Sri Pada, the headwaters
+    (6.80, 80.40),  # upper Kuru Ganga
+    (6.76, 80.46),  # Gilimale, Peak Wilderness edge
+    (6.66, 80.50),  # Denawaka Ganga
+)
+BASIN_FEATURES = [f"basin_rain_{h}h" for h in RAIN_WINDOWS] + ["basin_rain_max_1h_24h"]
 
 
 def _level_at(levels: list[tuple[datetime, float]], when: datetime) -> float | None:
@@ -61,6 +72,8 @@ def build_features(
     levels: list[tuple[datetime, float]],
     rain: dict[datetime, float],
     at: datetime,
+    *,
+    basin_rain: dict[datetime, float] | None = None,
 ) -> dict[str, float] | None:
     """Features for a forecast issued at ``at`` (a reading time), or None without a level then.
 
@@ -82,6 +95,10 @@ def build_features(
         out[f"rain_{w}h"] = sum(known) if len(known) >= 0.8 * w else math.nan
     known24 = [x for x in past[:24] if x is not None]
     out["rain_max_1h_24h"] = max(known24) if known24 else math.nan
+    if basin_rain is not None:  # the same sums over the catchment's mean rain
+        basin = build_features([(at, now_level)], basin_rain, at)
+        for key in [f"rain_{w}h" for w in RAIN_WINDOWS] + ["rain_max_1h_24h"]:
+            out[f"basin_{key}"] = basin[key]
     return out
 
 
@@ -92,6 +109,13 @@ class RiverForecaster:
         import lightgbm as lgb
 
         self.meta = bundle["meta"]
+        self.features = list(self.meta.get("features", FEATURES))
+        self.needs_basin = any(f.startswith("basin_") for f in self.features)
+        # Split-conformal widening per horizon (version 2): each end moves out by this fraction of the
+        # model's own range, so an uncertain forecast widens more than a confident one.
+        self.widen = {
+            int(h): float(w) for h, w in self.meta.get("conformal_scaled_factor", {}).items()
+        }
         self.models = {
             (int(h), float(q)): lgb.Booster(model_str=text)
             for key, text in bundle["models"].items()
@@ -103,11 +127,12 @@ class RiverForecaster:
         return cls(json.loads(gzip.decompress(path.read_bytes()).decode("utf-8")))
 
     def predict(self, features: dict[str, float]) -> dict[int, tuple[float, float, float]]:
-        row = [[features.get(name, math.nan) for name in FEATURES]]
+        row = [[features.get(name, math.nan) for name in self.features]]
         out = {}
         for h in HORIZONS:
             qs = sorted(float(self.models[(h, q)].predict(row)[0]) for q in QUANTILES)
-            out[h] = (qs[0], qs[1], qs[2])  # sorted, so the range never crosses itself
+            pad = self.widen.get(h, 0.0) * max(qs[2] - qs[0], MIN_WIDTH)
+            out[h] = (qs[0] - pad, qs[1], qs[2] + pad)  # sorted, so the range never crosses itself
         return out
 
     def __call__(
@@ -116,6 +141,7 @@ class RiverForecaster:
         rain_hours: list[tuple[datetime, float]],
         now: datetime,
         thresholds: dict[str, float] | None = None,
+        basin_rain_hours: list[tuple[datetime, float]] | None = None,
     ) -> dict[str, Any]:
         if not levels:
             return {"available": False, "reason": "no gauge readings to forecast from"}
@@ -129,7 +155,14 @@ class RiverForecaster:
         rain = {
             t.replace(minute=0, second=0, microsecond=0): mm for t, mm in rain_hours if t <= now
         }
-        features = build_features(levels, rain, issued)
+        basin = None
+        if self.needs_basin:
+            basin = {
+                t.replace(minute=0, second=0, microsecond=0): mm
+                for t, mm in (basin_rain_hours or [])
+                if t <= now
+            }
+        features = build_features(levels, rain, issued, basin_rain=basin)
         if features is None:
             return {"available": False, "reason": "no gauge reading at the forecast time"}
         missing = [k for k, v in features.items() if isinstance(v, float) and math.isnan(v)]
@@ -166,6 +199,7 @@ class RiverForecaster:
                 "trained_on": self.meta.get("trained_on"),
                 "test": self.meta.get("test_summary"),
             },
+            "range_widening": {str(h): round(w, 3) for h, w in sorted(self.widen.items())} or None,
             "note": "A forecast from the model, not a measurement. It never raises or holds back an alarm.",
         }
 
@@ -181,7 +215,8 @@ def load_river_forecaster(path: Path = MODEL_PATH):
         return None
     station_thresholds = forecaster.meta.get("thresholds", {})
 
-    def run(levels, rain, now):
-        return forecaster(levels, rain, now, station_thresholds)
+    def run(levels, rain, now, basin_rain=None):
+        return forecaster(levels, rain, now, station_thresholds, basin_rain_hours=basin_rain)
 
+    run.needs_basin = forecaster.needs_basin  # live mode fetches catchment rain only when used
     return run

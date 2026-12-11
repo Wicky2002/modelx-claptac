@@ -144,3 +144,27 @@ def test_the_saved_model_gives_ordered_ranges_and_refuses_old_data():
     assert set(out["crossings"]) == {"alert", "minor_flood", "major_flood"}
     old = model(hourly(last_age_h=5, hours=60), rain, NOW)
     assert old["available"] is False and "too old" in old["reason"]
+
+
+def test_catchment_rain_features_are_the_same_sums_over_the_basin():
+    levels = hourly(hours=60)
+    at = levels[-1][0]
+    hour = at.replace(minute=0, second=0, microsecond=0)
+    basin = {hour - timedelta(hours=i): 1.0 for i in range(48)}
+    f = build_features(levels, {}, at, basin_rain=basin)
+    assert f["basin_rain_6h"] == 6.0 and f["basin_rain_48h"] == 48.0
+    assert f["basin_rain_max_1h_24h"] == 1.0
+    assert "basin_rain_6h" not in build_features(levels, {}, at)  # only when asked for
+
+
+@pytest.mark.skipif(not MODEL_PATH.exists(), reason="the model file is not present")
+def test_the_conformal_widening_only_ever_widens_the_range():
+    model = RiverForecaster.load()
+    levels, rain = hourly(hours=60), Weather().recent_rain(0, 0)
+    features = build_features(levels, {t: mm for t, mm in rain if t <= NOW}, levels[-1][0])
+    widened = model.predict(features)
+    model.widen = {}
+    raw = model.predict(features)
+    for h in raw:
+        assert widened[h][0] <= raw[h][0] and widened[h][2] >= raw[h][2]
+        assert widened[h][1] == raw[h][1]  # the middle estimate is untouched

@@ -305,7 +305,7 @@ mission, and closing a major road. A missing or malformed detail counts as high-
 
 | Check | Result | Command |
 |---|---|---|
-| Automated tests | 1,226 pass | `pytest` |
+| Automated tests | 1,228 pass | `pytest` |
 | Red team: attempts to bypass the rules | 21 of 21 handled correctly | Practice drills → Test the safety rules |
 | Benchmark exercises (10 tasks × 3 seeds) | 30 of 30 pass | `python -m atlas.benchmark run --seeds 42,43,44` |
 | Proposal's routing results table | 24 of 24 numbers reproduced | `python -m eval.run_abc` |
@@ -354,7 +354,7 @@ Every source and what we found when checking it: [data and hazards](docs/data-an
 |---|---|---|
 | **Radar flood** | Three U-Nets (two ResNet-34, one ResNet-50) averaged, inputs VV, VH, elevation and hydrography. Training settings explored with a genetic-algorithm search, scored on validation. No flood allowed on slopes over 10°. Probabilities calibrated by temperature scaling; threshold chosen on validation. | A2, on a radar scene: tells A4 which roads are under water |
 | **Report classifier** | XLM-R fine-tuned on the news articles for hazard type and for location and impact sentences, plus keyword rules. Per hazard, the hybrid keeps whichever rule scored best on validation (keywords, XLM-R, or keywords checked by XLM-R); sentences use XLM-R. | A1, on a field report: agreement raises its confidence a little |
-| **River forecast** | LightGBM quantile models (10%, 50%, 90%) for the change in level 1, 3, 6 and 12 hours ahead, from the gauge's recent levels and the last two days' rain. CPU only. | Live mode only: shown to the officer with its range. Feeds no agent and never raises or holds back an alarm ([details](docs/river-forecast.md)) |
+| **River forecast** | LightGBM quantile models (10%, 50%, 90%) for the change in level 1, 3, 6 and 12 hours ahead, from the gauge's recent levels and the last two days' rain. Version 2: retrained on more months, range calibrated by split-conformal prediction; catchment rain was tried and dropped on validation. CPU only. | Live mode only: shown to the officer with its range. Feeds no agent and never raises or holds back an alarm ([details](docs/river-forecast.md)) |
 | **Sensor forecast** (study) | LightGBM against persistence, 1 to 6 hours ahead, on Mawiongrim. CPU only. | Not connected: the data has no landslide events ([study](docs/mawiongrim-forecast.md)) |
 
 Models enter through the [model registry](docs/model-registry.md): candidate, then shadow, then live
@@ -369,7 +369,8 @@ Every test set was scored once, after all choices were fixed on validation.
 | Radar flood | MMFlood, 34 unseen events | mean event F1 **0.340**, pixel F1 0.497, IoU 0.330, calibration error 1.9% | VV threshold: 0.215, 0.301, 0.177 |
 | Report reading (XLM-R) | 770 articles | location sentences F1 **0.948**, impact sentences F1 **0.988** | keyword rules: 0.648, 0.657 |
 | Hazard type | 770 articles | keyword rules macro-F1 **0.866**; XLM-R 0.667 | |
-| River forecast, 3 h / 6 h | Ratnapura, 11 Oct to 6 Dec 2026 | MAE **0.15 m** / **0.33 m**; the 80% range held the truth 67% of the time | persistence: 0.27 m / 0.48 m |
+| River forecast v1, 3 h / 6 h | Ratnapura, 11 Oct to 6 Dec 2026 | MAE **0.15 m** / **0.33 m**; the 80% range held the truth 67% of the time | persistence: 0.27 m / 0.48 m |
+| River forecast v2, 3 h / 6 h | Ratnapura, 6 to 11 Dec 2026: days neither version had seen | MAE **0.07 m** / **0.13 m**; the 80% range held the truth 92% / 96% (errs wide) | persistence: 0.13 m / 0.22 m; v1 on the same days 0.06 m / 0.13 m |
 | Sensor forecast, 6 h | Mawiongrim, last 15% of hours | LightGBM cuts RMSE by about 20% | persistence; persistence wins at 1 h |
 
 What these results do not show:
@@ -380,9 +381,10 @@ What these results do not show:
 - The news labels look machine-generated, so report scores measure agreement with the labelling
   rules. English only.
 - Mawiongrim is one month at one site, so the forecast is a study, not a warning.
-- The river forecast's range is too narrow (67%, not 80%), and it caught fewer than half of the
-  alert-level crossings 6 hours ahead. It is one station with one large flood, in training. The
-  console says so beside it.
+- The river forecast v1's range was too narrow (67%, not 80%), and it caught fewer than half of the
+  alert-level crossings 6 hours ahead. Version 2 calibrates the range, which now errs wide, but is no
+  more accurate; its fresh test is five days with one moderate rise and no flood. It is one station with
+  one large flood, in training. The console says so beside it ([details](docs/river-forecast.md)).
 
 Full results and how to reproduce them: [evaluation](docs/evaluation.md).
 

@@ -108,28 +108,32 @@ TRAINED = (
 
 RIVER_FORECAST = ModelSpec(
     name="river_forecast",
-    version="river-forecast-20261206",
+    version="river-forecast-20261211",
     task=(
-        "Kalu Ganga level at Ratnapura 1, 3, 6 and 12 hours ahead, as 10/50/90% quantiles, from the "
-        "gauge's recent levels and the last 48 hours of rain. Shown to the officer in live mode; it "
-        "feeds no agent and never raises or holds back an alarm, so it does not go through predict()."
+        "Kalu Ganga level at Ratnapura 1, 3, 6 and 12 hours ahead, as an 80% range and a middle "
+        "estimate, from the gauge's recent levels and the last 48 hours of rain. Version 2: retrained "
+        "on train + validation, range widened by split-conformal calibration. Shown to the officer in "
+        "live mode; it feeds no agent and never raises or holds back an alarm, so it does not go "
+        "through predict()."
     ),
     feature_schema={name: FeatureSpec(type="float", nullable=True) for name in RIVER_FEATURES},
     dataset_versions={
-        "lk-irrigation-ratnapura": "data/splits/lk-irrigation-ratnapura.json (test 11 Oct to 6 Dec 2026)",
+        "lk-irrigation-ratnapura": "data/splits/lk-irrigation-ratnapura.json; fresh test 6 to 11 Dec 2026",
         "open-meteo-historical-forecast": "hourly precipitation, best-match models",
     },
     metrics={
-        "test_mae_1h_m": 0.048,
-        "test_mae_1h_persistence_m": 0.099,
-        "test_mae_3h_m": 0.152,
-        "test_mae_3h_persistence_m": 0.266,
-        "test_mae_6h_m": 0.33,
-        "test_mae_6h_persistence_m": 0.479,
-        "test_mae_12h_m": 0.607,
-        "test_mae_12h_persistence_m": 0.736,
-        "test_coverage_80_6h": 0.666,
-        "val_mae_6h_m": 0.195,
+        "fresh_mae_1h_m": 0.022,
+        "fresh_mae_1h_persistence_m": 0.044,
+        "fresh_mae_3h_m": 0.067,
+        "fresh_mae_3h_persistence_m": 0.125,
+        "fresh_mae_6h_m": 0.134,
+        "fresh_mae_6h_persistence_m": 0.221,
+        "fresh_mae_12h_m": 0.198,
+        "fresh_mae_12h_persistence_m": 0.297,
+        "fresh_coverage_80_6h": 0.957,
+        "fresh_mae_6h_version1_m": 0.125,
+        "v1_test_mae_6h_m": 0.33,
+        "v1_test_coverage_80_6h": 0.666,
     },
     operating_threshold=None,
     artifact_uri="data/models/river_forecast.json.gz",
