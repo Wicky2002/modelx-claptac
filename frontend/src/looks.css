@@ -171,6 +171,8 @@ svg.graphic text { font-family: var(--font); }
 /* --- field look: a phone ------------------------------------------------------------------------ */
 .lk-field { --bg: #f2f4f7; }
 .field-shell { min-height: 100%; display: flex; flex-direction: column; }
+/* Inside the full console the page sits in .main, which does not scroll, so the field page scrolls itself. */
+.main > .field-shell { flex: 1; min-height: 0; overflow: auto; }
 .field-top { background: var(--panel); color: var(--ink); padding: 14px 18px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); }
 .field-top svg { color: var(--accent); }
 .field-top b { font-size: 16px; } .field-top small { display: block; color: var(--mut); font-size: 12px; }
