@@ -2,6 +2,7 @@
 
 > **Team ClapTac** · General Sir John Kotelawala Defence University & Informatics Institute of Technology
 > ModelX 2.0 · Phase 2: AI Disaster Response Coordinator
+> **Second place, ModelX 2.0 Final, 12 December 2026**
 >
 > **Try it online:** <https://huggingface.co/spaces/Wicky2002/atlas> (no sign-in, nothing to install)
 
