@@ -4,7 +4,8 @@
 > ModelX 2.0 · Phase 2: AI Disaster Response Coordinator
 > **Second place, ModelX 2.0 Final, 12 December 2026**
 >
-> **Try it online:** <https://huggingface.co/spaces/Wicky2002/atlas> (no sign-in, nothing to install)
+> **Online demo:** the Hugging Face Space (<https://huggingface.co/spaces/Wicky2002/atlas>) is paused
+> after the final. Run it locally with Docker or Python, below.
 
 ATLAS helps a disaster-management office run the first hours of a flood, landslide or earthquake in
 Sri Lanka. It watches river gauges, rainfall, soil moisture, slope sensors, earthquake reports and
