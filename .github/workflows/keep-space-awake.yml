@@ -1,10 +1,9 @@
 # Free Hugging Face Spaces sleep after 48 hours with no visitors, and waking resets the app's state.
-# Opening the app's health check every 6 hours keeps the hosted demo awake for judges.
+# This used to open the app's health check every 6 hours to keep the demo awake for judges.
+# The Space is paused after the final, so the schedule is off; run it by hand if the Space is restarted.
 name: keep Space awake
 
 on:
-  schedule:
-    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions: {}
