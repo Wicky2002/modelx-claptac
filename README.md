@@ -467,7 +467,7 @@ tests/
 
 The demo ran on Hugging Face Spaces at <https://huggingface.co/spaces/Wicky2002/atlas>, from the same
 Docker image. The Space is paused for now; run it locally with Docker as above. To deploy your own copy, see [deploy/huggingface](deploy/huggingface/README.md). A
-scheduled GitHub Actions workflow opens the Space every 6 hours so it does not go to sleep.
+GitHub Actions workflow can open the Space to keep it awake; it now runs only by hand, since the Space is paused.
 
 ## Development
 
